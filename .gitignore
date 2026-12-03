@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Local tooling
+node_modules/
+*.log
+dist/
+.tmp/
+
+# Secrets — never commit a GitHub token
+.env
+.env.*
+!.env.example
+token.txt
+*token*.txt

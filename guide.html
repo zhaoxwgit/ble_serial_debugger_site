@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用说明 — BLE 串口调试助手</title>
+<meta name="description" content="BLE 串口调试助手完整使用说明：权限准备、扫描过滤、连接、串口特征设置、快捷命令、收发日志、断线重连与常见问题排查。">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7.5 17.5 16.5 12 21V3l5.5 4.5L6.5 16.5"/></svg></span>
+      <span>BLE 串口调试<span class="brand-sub">BLE Serial Debugger</span></span>
+    </a>
+    <button class="menu-btn" type="button">&#9776;</button>
+    <nav class="nav">
+      <a data-page="index.html" href="index.html">首页</a>
+      <a data-page="about.html" href="about.html">关于</a>
+      <a data-page="guide.html" href="guide.html">使用说明</a>
+      <a data-page="privacy.html" href="privacy.html">隐私政策</a>
+    </nav>
+    <span class="lang-switch"><a class="active" href="guide.html">中文</a><a href="en/guide.html">EN</a></span>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>使用说明</h1>
+    <p class="meta">适用于版本 1.0.0 · 最后更新：2026 年 12 月 3 日 · <a href="en/guide.html">English version</a></p>
+    <p class="lead">本指南按实际操作顺序介绍如何连接 BLE 透传模块并收发数据。应用界面固定竖屏，分为「BLE 设备扫描」与「发送数据」两个页面，连接状态变化时会自动切换。</p>
+  </div>
+</div>
+
+<div class="wrap doc-layout">
+  <aside class="toc">
+    <p class="toc-title">本页目录</p>
+    <a href="#prepare">1. 准备工作</a>
+    <a href="#permissions">2. 权限与首次启动</a>
+    <a href="#scan">3. 扫描与过滤</a>
+    <a href="#connect">4. 连接设备</a>
+    <a href="#characteristics">5. 串口特征设置</a>
+    <a href="#logs">6. 收发日志</a>
+    <a href="#commands">7. 快捷命令</a>
+    <a href="#free">8. 自由发送</a>
+    <a href="#disconnect">9. 断开与重连</a>
+    <a href="#faq">10. 常见问题</a>
+    <a href="#notes">11. 注意事项</a>
+  </aside>
+
+  <article class="article">
+    <h2 id="prepare">1. 准备工作</h2>
+    <ul>
+      <li>手机支持蓝牙低功耗（BLE），并已开启系统蓝牙；</li>
+      <li>待调试设备已上电并处于广播（可被发现）状态，且未被其他手机或工具占用连接；</li>
+      <li>设备提供 BLE UART 透传服务，例如 Nordic UART Service（服务 <code>6E400001</code>，写入 <code>6E400002</code>，通知 <code>6E400003</code>），或 HM-10 / JDY 类模块常用的 <code>FFE1</code>、<code>FFE9</code>、<code>FFE4</code> 特征；自定义 UUID 也可手动选择；</li>
+      <li>尽量靠近设备，避免周围存在大量 BLE 设备造成干扰。</li>
+    </ul>
+    <div class="callout"><b>无需准备：</b>账号、网络、数据线、云端服务或额外的权限插件。本应用完全离线运行，详见<a href="privacy.html">隐私政策</a>。</div>
+
+    <h2 id="permissions">2. 权限与首次启动</h2>
+    <p>首次进入扫描页时，系统会根据版本弹出授权请求：</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>系统</th><th>需要允许的权限</th><th>提示</th></tr></thead>
+        <tbody>
+          <tr><td>Android 12 及以上</td><td>「附近的设备」（蓝牙扫描 / 连接）</td><td>不涉及定位。页面顶部可点「去开启」直接打开系统蓝牙。</td></tr>
+          <tr><td>Android 11 及以下</td><td>位置权限（用于 BLE 扫描）+ 蓝牙</td><td>这是旧版 Android 的系统要求，应用不会读取您的位置。</td></tr>
+          <tr><td>iOS</td><td>蓝牙权限</td><td>如拒绝，可在「设置 → 隐私与安全性 → 蓝牙」中重新开启。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>若顶部出现横幅提示「没有蓝牙权限，请在系统设置中授权」或「蓝牙未开启，请打开系统蓝牙」，请先按提示处理，再点击「开始扫描」。</p>
+
+    <h2 id="scan">3. 扫描与过滤</h2>
+    <p>每次进入扫描页都会自动开始一轮扫描，<strong>15 秒后自动停止</strong>；也可点击底部「开始扫描 / 停止扫描」按钮，或右上角刷新图标重新扫描。列表顶部会显示「扫描到 N 台 · 显示 M 台」以及当前扫描状态。</p>
+    <h3>扫描滤波卡片</h3>
+    <ul>
+      <li><strong>名称关键字：</strong>多个关键字用空格、逗号、中文逗号、分号或中文分号分隔，<strong>任一命中即可</strong>，大小写不敏感，同时匹配设备名称与设备 ID。例如输入 <code>UART, HM10, ESP32</code>。输入框右侧可一键清空。</li>
+      <li><strong>信号强度：</strong>可设为不限（-100 dBm）或 ≥ -90 / -80 / -70 / -60 / -50 dBm，过滤远处或信号弱的设备。</li>
+      <li><strong>隐藏无名设备：</strong>打开后不显示没有广播名称的设备。</li>
+    </ul>
+    <p>过滤条件<strong>即时生效，无需重新扫描</strong>。列表按信号强度从强到弱排序，右侧徽标显示平滑后的 RSSI（对连续采样做一阶低通滤波，数值更稳定，不会剧烈跳动）。点击某个设备即开始连接。</p>
+
+    <h2 id="connect">4. 连接设备</h2>
+    <ol class="steps">
+      <li><b>点击设备</b>页面显示「正在连接并发现串口服务…」，连接超时为 15 秒。</li>
+      <li><b>发现服务</b>连接成功后自动枚举全部服务与特征，收集所有「可写」和「可通知 / 指示」的特征；Android 会请求 MTU 512，以提高单包可发送的字节数。</li>
+      <li><b>进入发送页</b>完成服务发现后自动切换到「发送数据」页，顶栏显示设备名称与设备 ID。</li>
+    </ol>
+    <p>连接失败、服务发现失败或蓝牙异常时，页面会以浮动提示给出原因并回到扫描页，可再次尝试。</p>
+
+    <h2 id="characteristics">5. 串口特征设置</h2>
+    <p>发送页顶部的状态栏显示当前写入特征、通知特征、MTU 与单包字节数，例如 <code>写 6e400002 · 通知 6e400003 · MTU 512 / 单包 509B</code>。点击状态栏或右上角调谐图标，可打开「串口特征设置」底部面板。</p>
+    <h3>自动识别规则</h3>
+    <ul>
+      <li><strong>写入特征 (TX)：</strong>依次尝试 Nordic UART <code>6E400002</code> → NUS 服务下的自定义可写特征 → <code>FFE1</code> → <code>FFE9</code> → 与通知特征同服务的可写特征 → 第一个可写特征。</li>
+      <li><strong>通知特征 (RX)：</strong>依次尝试 <code>6E400003</code> → <code>FFE1</code> → <code>FFE4</code> → 第一个可通知特征。</li>
+    </ul>
+    <p>下拉框会列出所有候选特征，格式为 <code>#序号  8 位 UUID 简写  属性</code>（读 / 写 / 无响应写 / 通知 / 指示）。若设备使用自定义 UUID 或自动识别结果不对，请在这里手动指定；<strong>切换通知特征会立即重新订阅</strong>，之后收到的新数据会记入日志。</p>
+    <div class="callout warn"><b>提示：</b>如果显示「未发现可写特征，无法发送数据」或「未发现通知特征，只能发送不能接收」，说明设备服务中没有相应属性，通常是固件配置问题，需要在设备端调整 GATT 服务定义。</div>
+    <p>发送时应用按 <code>MTU - 3</code> 字节自动分包（范围 20–512 字节），长数据无需手动拆分；对于「无响应写」特征，连续分包之间会保留 20 ms 间隔以降低丢包概率。</p>
+
+    <h2 id="logs">6. 收发日志</h2>
+    <ul>
+      <li>每行格式为 <code>[HH:mm:ss.mmm] TX/RX 内容</code>，发送为 <strong>TX（蓝色）</strong>，接收为 <strong>RX（绿色）</strong>。</li>
+      <li>点击「文本 / HEX」切换显示方式：文本模式按 UTF-8 解码并把 <code>\r</code>、<code>\n</code>、<code>\t</code> 转义显示；HEX 模式以大写、空格分隔的字节显示。</li>
+      <li>可开关「自动滚动」、一键「复制日志」到系统剪贴板、一键「清空日志」。</li>
+      <li>最多保留最近 <strong>500 条</strong>，且仅存在于运行内存；建立新连接时清空，退出应用后消失，不会写入文件或上传。</li>
+    </ul>
+
+    <h2 id="commands">7. 快捷命令</h2>
+    <p>「快捷命令」区以两列按钮展示常用指令。<strong>点击按钮即发送</strong>；<strong>长按按钮</strong>弹出菜单，可编辑、上移、下移或删除。所有改动自动保存在本机，下次启动仍然有效。</p>
+    <h3>默认按钮（6 个）</h3>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>按钮</th><th>内容</th><th>格式</th></tr></thead>
+        <tbody>
+          <tr><td>查询版本</td><td><code>AT+VER?</code> + <code>\r\n</code></td><td>文本</td></tr>
+          <tr><td>查询状态</td><td><code>AT+STATE?</code> + <code>\r\n</code></td><td>文本</td></tr>
+          <tr><td>LED 开</td><td><code>AT+LED=1</code> + <code>\r\n</code></td><td>文本</td></tr>
+          <tr><td>LED 关</td><td><code>AT+LED=0</code> + <code>\r\n</code></td><td>文本</td></tr>
+          <tr><td>握手 (HEX)</td><td><code>AA 55 01 00 55 AA</code></td><td>十六进制</td></tr>
+          <tr><td>重启设备</td><td><code>AT+RESET</code> + <code>\r\n</code></td><td>文本</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn"><b>注意：</b>默认按钮只是示例指令，您的设备未必支持，请按实际协议修改。右上角「更多 → 恢复默认按钮」会覆盖当前全部自定义按钮，操作前会二次确认。</div>
+    <h3>添加 / 编辑按钮</h3>
+    <ul>
+      <li><strong>按钮名称：</strong>显示在主行，建议简短；<strong>命令内容：</strong>支持多行输入。</li>
+      <li><strong>内容格式：</strong>「文本（UTF-8）」或「十六进制 HEX」。文本模式可开启<strong>自动追加 <code>\r\n</code></strong>（多数 AT 指令需要结束符）。</li>
+      <li><strong>HEX 写法：</strong>支持 <code>AA 55 01</code>、<code>0xAA,0x55</code>、<code>AA-55</code> 等常见分隔与前缀，会先统一清理再按字节解析。</li>
+      <li><strong>字节预览：</strong>实时显示最终字节的 HEX 与总字节数；HEX 内容为空、字符数为奇数或含非法字符时会直接提示错误，无法保存。</li>
+    </ul>
+
+    <h2 id="free">8. 自由发送</h2>
+    <p>页面底部「自由发送」可输入任意一次性内容：点击右侧「文本 / HEX」切换格式，文本模式下可用开关控制是否自动追加 <code>\r\n</code>，按键盘回车或点击发送按钮即可发出。此处内容不会保存为按钮。</p>
+
+    <h2 id="disconnect">9. 断开与重连</h2>
+    <ul>
+      <li><strong>手动断开：</strong>点击顶栏「断开」，或使用系统返回键，会断开连接并回到扫描页，不弹出提示框。</li>
+      <li><strong>意外掉线：</strong>（超出范围、设备断电、系统蓝牙被关闭等）界面停留在发送页并置灰，弹出不可点遮罩关闭的对话框，必须二选一。</li>
+      <li><strong>重新连接：</strong>直接重连刚才那台设备，<strong>保留收发日志与串口特征选择</strong>；若重连失败，提示框可再次重试。</li>
+      <li><strong>重新搜索：</strong>清除暂存的设备信息，回到扫描页并开始新一轮扫描。</li>
+    </ul>
+
+    <h2 id="faq">10. 常见问题</h2>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>现象</th><th>排查建议</th></tr></thead>
+        <tbody>
+          <tr><td>扫描不到设备</td><td>确认系统蓝牙已开启且权限已授予；设备处于广播状态且未被其他手机连接；放宽名称关键字与 RSSI 阈值、关闭「隐藏无名设备」；扫描 15 秒会自动停止，点击「开始扫描」重试；靠近设备再试。</td></tr>
+          <tr><td>连接失败或超时</td><td>设备可能已被占用、电量不足或距离过远；重启模块蓝牙后再试；部分模块需要先在系统设置中配对。</td></tr>
+          <tr><td>能连接但发送报错「未找到可写特征」</td><td>打开「串口特征设置」，手动选择一个写入特征 (TX)；若列表为空，说明设备未暴露可写特征，需检查固件 GATT 配置。</td></tr>
+          <tr><td>只能发送、收不到数据</td><td>手动选择正确的通知特征 (RX)；切换后会自动重新订阅。设备端也需要启用 notify / indicate 并主动发送数据。</td></tr>
+          <tr><td>指令发出但设备无响应</td><td>文本指令多数需要结束符，请开启「自动追加 \r\n」；确认协议是否使用 UTF-8 文本，若设备要求二进制帧请改用 HEX 格式；确认选中的 TX 特征正确。</td></tr>
+          <tr><td>中文或数据显示为乱码</td><td>非 UTF-8 数据请切换到 HEX 显示；HEX 输入时确认字节数为偶数且不含非法字符。</td></tr>
+          <tr><td>长数据发送不完整</td><td>应用已按 MTU-3 自动分包，若仍异常可降低单次长度，或检查设备端接收缓冲与流控；状态栏可查看当前 MTU 与单包字节数。</td></tr>
+          <tr><td>日志太多导致界面卡顿</td><td>日志上限为 500 条，可点击「清空日志」；关闭自动滚动便于定点查看。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="notes">11. 注意事项</h2>
+    <ul>
+      <li>本应用是调试工具，对设备发送的内容不做校验或限制，错误指令可能导致设备重启或改变状态，请按设备协议谨慎操作（默认按钮中的「重启设备」尤其如此）。</li>
+      <li>界面固定竖屏，前后台切换或系统杀掉应用后会断开连接，需要重新扫描连接。</li>
+      <li>应用不联网、不上传数据；但 BLE 本身是无线广播通信，请避免在调试中传输敏感信息。</li>
+      <li>如仍有问题，请通过<a href="about.html#support">技术支持</a>页面提供的邮箱联系，并附上手机型号、系统版本与设备 UUID 信息。</li>
+    </ul>
+  </article>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>&copy; <span data-year>2026</span> BLE 串口调试助手</span>
+    <span class="spacer"></span>
+    <span class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="about.html">关于</a>
+      <a href="privacy.html">隐私政策</a>
+      <a href="en/guide.html">English</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

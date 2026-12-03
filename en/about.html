@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — BLE Serial Debugger</title>
+<meta name="description" content="About BLE Serial Debugger: app details, supported platforms, features, privacy label and technical support contact.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7.5 17.5 16.5 12 21V3l5.5 4.5L6.5 16.5"/></svg></span>
+      <span>BLE Serial Debugger<span class="brand-sub">BLE 串口调试助手</span></span>
+    </a>
+    <button class="menu-btn" type="button">&#9776;</button>
+    <nav class="nav">
+      <a data-page="index.html" href="index.html">Home</a>
+      <a data-page="about.html" href="about.html">About</a>
+      <a data-page="guide.html" href="guide.html">User Guide</a>
+      <a data-page="privacy.html" href="privacy.html">Privacy Policy</a>
+    </nav>
+    <span class="lang-switch"><a href="../about.html">中文</a><a class="active" href="about.html">EN</a></span>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>About the App</h1>
+    <p class="meta">Version 1.0.0 · Last updated: December 3, 2026 · <a href="../about.html">中文版本</a></p>
+    <p class="lead">BLE Serial Debugger is a Bluetooth Low Energy serial debugging tool for embedded developers, hardware engineers and electronics hobbyists. It scans for, connects to and exchanges data with BLE UART passthrough modules directly from a phone.</p>
+  </div>
+</div>
+
+<div class="wrap doc-layout">
+  <aside class="toc">
+    <p class="toc-title">On this page</p>
+    <a href="#info">App information</a>
+    <a href="#purpose">Typical uses</a>
+    <a href="#features">Key features</a>
+    <a href="#privacy">Privacy & permissions</a>
+    <a href="#label">Store privacy label</a>
+    <a href="#support">Technical support</a>
+  </aside>
+
+  <article class="article">
+    <h2 id="info">App information</h2>
+    <div class="kv-list">
+      <div class="kv"><b>App name</b><span>BLE Serial Debugger / BLE 串口调试助手</span></div>
+      <div class="kv"><b>Current version</b><span>1.0.0 (build +1)</span></div>
+      <div class="kv"><b>Platforms</b><span>Android 7.0 (API 24) or later, and iOS; portrait orientation only</span></div>
+      <div class="kv"><b>Category</b><span>Utilities · on-device BLE debugging tool</span></div>
+      <div class="kv"><b>Account & payment</b><span>No registration or sign-in; no ads; no in-app purchases; no subscriptions</span></div>
+      <div class="kv"><b>Network access</b><span>Not required — the App has no internet permission and makes no network requests</span></div>
+      <div class="kv"><b>Built with</b><span>Flutter / Dart; flutter_blue_plus for BLE, shared_preferences for local settings</span></div>
+      <div class="kv"><b>Compatible profiles</b><span>Nordic UART Service (6E400001) and common FFE1 / FFE9 / FFE4 passthrough characteristics; custom UUIDs can be selected manually</span></div>
+    </div>
+
+    <h2 id="purpose">Typical uses</h2>
+    <p>The App communicates with devices that expose a BLE UART passthrough service, typically NRF52 series boards, ESP32, HM-10 / JDY serial modules, and BLE devices with custom services and characteristics. It is suited to:</p>
+    <ul>
+      <li>Verifying that a prototype advertises correctly and accepts a connection;</li>
+      <li>Sending AT commands or binary frames and inspecting the raw response;</li>
+      <li>Saving frequently used commands as buttons to avoid retyping;</li>
+      <li>Diagnosing on-site issues with signal strength, characteristic UUIDs, MTU and packet fragmentation.</li>
+    </ul>
+    <div class="callout warn"><b>Note:</b> This is a generic debugging tool, not tied to any specific vendor's hardware. It provides no firmware updates (OTA), device provisioning or cloud synchronisation. All BLE payloads are determined by the device you connect to; avoid transmitting sensitive information while debugging.</div>
+
+    <h2 id="features">Key features</h2>
+    <ul>
+      <li><strong>Discovery and filtering:</strong> filter by name keywords (multiple, case-insensitive), RSSI threshold and "hide unnamed devices"; changes apply instantly, signal values are smoothed and results are sorted by strength.</li>
+      <li><strong>Connection and service discovery:</strong> 15-second connection timeout, then automatic enumeration of every writable and notifiable characteristic.</li>
+      <li><strong>Automatic UART detection:</strong> prefers Nordic UART write 6E400002 / notify 6E400003, then FFE1 / FFE9 / FFE4, a writable characteristic in the same service, and finally the first writable characteristic; custom UUIDs can be selected manually.</li>
+      <li><strong>Data transfer:</strong> UTF-8 text or hexadecimal input; optional automatic <code>\r\n</code> for text; automatic chunking at MTU-3 with an MTU of 512 requested on Android.</li>
+      <li><strong>Quick commands:</strong> six built-in sample buttons, add / edit / reorder / delete, saved locally, with a one-tap restore to defaults. The editor includes a live byte preview and HEX validation.</li>
+      <li><strong>TX/RX log:</strong> millisecond timestamps, text/HEX view, optional auto-scroll, copy and clear; up to 500 entries, held in memory only.</li>
+      <li><strong>Disconnect handling:</strong> manual disconnect returns to the scan page; unexpected link loss keeps you on the current page with a choice of "Reconnect" (preserving the log and characteristic selection) or "Rescan".</li>
+    </ul>
+    <p>For step-by-step instructions, see the <a href="guide.html">User Guide</a>.</p>
+
+    <h2 id="privacy">Privacy & permissions</h2>
+    <p>The App <strong>does not collect, store on a server, upload or share any personal information</strong>. It has no internet permission, no account system, no advertising and no third-party analytics. Discovered devices, your commands and the TX/RX log remain on your phone.</p>
+    <p>Bluetooth requires the following system permissions:</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>Platform</th><th>System permission</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>Android 12+</td><td>Nearby Devices (BLUETOOTH_SCAN / BLUETOOTH_CONNECT)</td><td>Scan for and connect to BLE devices. The scan permission carries the <code>neverForLocation</code> flag and is not used for location.</td></tr>
+          <tr><td>Android 11 and below</td><td>Bluetooth and location (ACCESS_FINE / COARSE_LOCATION)</td><td>Required by the OS for BLE scanning. The App never calls location APIs and never reads or records location data.</td></tr>
+          <tr><td>iOS</td><td>Bluetooth (NSBluetoothAlways / Peripheral), location usage description</td><td>Used for the Bluetooth consent dialog; the location description is only for compatibility with older scan requirements and no location services are used.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read the full <a href="privacy.html">Privacy Policy</a>.</p>
+
+    <h2 id="label">Store privacy label</h2>
+    <div class="callout tip"><p><b>App Store "App Privacy" / Google Play "Data safety":</b> This App can be declared as <strong>"Data Not Collected"</strong>. There are no tracking identifiers, contact data, location data, diagnostics or usage data, and no data sharing of any kind.</p></div>
+
+    <h2 id="support">Technical support</h2>
+    <p>For questions, feature requests or compatibility reports, please get in touch:</p>
+    <div class="kv-list">
+      <div class="kv"><b>Email</b><span><a href="mailto:zhaoxwxl@sina.cn">zhaoxwxl@sina.cn</a></span></div>
+      <div class="kv"><b>Support page</b><span>This page (may be submitted as the app store Support URL)</span></div>
+      <div class="kv"><b>Languages</b><span>English / 中文</span></div>
+    </div>
+    <p>When reporting an issue, please include your phone model, OS version, BLE module model, service/characteristic UUIDs and the steps to reproduce — this helps us diagnose it faster.</p>
+  </article>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>&copy; <span data-year>2026</span> BLE Serial Debugger</span>
+    <span class="spacer"></span>
+    <span class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="guide.html">User Guide</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="../about.html">中文</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

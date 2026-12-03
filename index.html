@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLE 串口调试助手 — 关于、使用说明与隐私政策</title>
+<meta name="description" content="BLE 串口调试助手（BLE Serial Debugger）官方页面：应用关于、完整使用说明与隐私政策。不联网、不收集任何数据。">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7.5 17.5 16.5 12 21V3l5.5 4.5L6.5 16.5"/></svg></span>
+      <span>BLE 串口调试<span class="brand-sub">BLE Serial Debugger</span></span>
+    </a>
+    <button class="menu-btn" type="button">&#9776;</button>
+    <nav class="nav">
+      <a data-page="index.html" href="index.html">首页</a>
+      <a data-page="about.html" href="about.html">关于</a>
+      <a data-page="guide.html" href="guide.html">使用说明</a>
+      <a data-page="privacy.html" href="privacy.html">隐私政策</a>
+    </nav>
+    <span class="lang-switch"><a class="active" href="index.html">中文</a><a href="en/index.html">EN</a></span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">BLE UART · 串口透传调试</span>
+    <h1>BLE 串口调试助手</h1>
+    <p class="lead">一款用于扫描、连接和调试低功耗蓝牙（BLE）串口透传模块的移动工具。自动识别 Nordic UART Service 与常见透传特征，支持文本 / HEX 收发、可编辑快捷命令、收发日志与断线重连。</p>
+    <div class="badges">
+      <span class="badge"><span class="dot"></span>不联网</span>
+      <span class="badge"><span class="dot"></span>不收集任何数据</span>
+      <span class="badge"><span class="dot"></span>无广告 · 无内购</span>
+      <span class="badge blue"><span class="dot"></span>无需注册登录</span>
+      <span class="badge blue"><span class="dot"></span>Android / iOS</span>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="guide.html">查看使用说明 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="privacy.html">阅读隐私政策</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>本站内容</h2>
+      <p>应用上架与用户支持所需的全部公开信息，均可直接作为商店审核链接提交。</p>
+    </div>
+    <div class="card-grid">
+      <a class="card" href="about.html">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span>
+        <h3>关于应用</h3>
+        <p>应用定位、支持平台、主要功能、隐私标签，以及技术支持联系方式。</p>
+        <span class="more">关于 →</span>
+      </a>
+      <a class="card" href="guide.html">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M8 7h8m-8 4h8"/></svg></span>
+        <h3>使用说明</h3>
+        <p>从授权、扫描过滤到串口特征设置、快捷命令与常见问题的完整操作指南。</p>
+        <span class="more">使用说明 →</span>
+      </a>
+      <a class="card" href="privacy.html">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <h3>隐私政策</h3>
+        <p>明确说明本应用不收集、不上传任何个人信息，以及蓝牙权限的实际用途。</p>
+        <span class="more">隐私政策 →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>主要功能</h2>
+      <p>为 BLE 透传模块（NRF52、ESP32、HM-10、JDY 等）的日常调试而设计。</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature"><b>扫描与过滤</b><span>名称关键字、RSSI 阈值、隐藏无名设备，条件即时生效；RSSI 平滑显示。</span></div>
+      <div class="feature"><b>自动识别串口特征</b><span>优先匹配 Nordic UART (6E400002/3)，兼容 FFE1 / FFE9 / FFE4 等常见透传特征。</span></div>
+      <div class="feature"><b>手动选择 TX / RX</b><span>自定义 UUID 可在「串口特征设置」中手动指定写入与通知特征。</span></div>
+      <div class="feature"><b>文本与 HEX 收发</b><span>UTF-8 文本可自动追加 \r\n；HEX 支持空格、逗号、0x 前缀等写法并实时预览字节。</span></div>
+      <div class="feature"><b>快捷命令按钮</b><span>可添加、长按编辑 / 排序 / 删除，自动保存在本机，随时恢复默认按钮。</span></div>
+      <div class="feature"><b>收发日志</b><span>带时间戳的 TX / RX 记录，文本 / HEX 切换、复制、清空，仅存内存最多 500 条。</span></div>
+      <div class="feature"><b>自动分包</b><span>按 MTU-3 分包写入（默认 20 字节，Android 请求 512），长数据无需手动拆分。</span></div>
+      <div class="feature"><b>断线重连</b><span>意外掉线可选择「重新连接」并保留日志与特征设置，或返回「重新搜索」。</span></div>
+      <div class="feature"><b>本地优先</b><span>无网络权限、无账号、无统计上报；所有设置只保存在设备本地。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>快速开始</h2>
+      <p>四步即可开始收发数据，详细参数与排错请见<a href="guide.html">使用说明</a>。</p>
+    </div>
+    <ol class="steps" style="max-width:780px">
+      <li><b>开启蓝牙并授权</b>Android 12+ 授权「附近的设备」；Android 11 及以下的 BLE 扫描需系统定位权限；iOS 首次使用时允许蓝牙权限。</li>
+      <li><b>扫描并连接设备</b>进入应用即自动扫描 15 秒，可用名称关键字和信号强度缩小范围，点击列表中的设备开始连接。</li>
+      <li><b>确认串口特征</b>连接后状态栏会显示写入 / 通知特征与 MTU；若设备使用自定义 UUID，点顶栏设置图标手动选择 TX / RX。</li>
+      <li><b>发送与查看数据</b>点击快捷命令按钮或在「自由发送」输入内容；日志区实时显示 TX 与 RX，可切换文本 / HEX 显示。</li>
+    </ol>
+    <div class="callout tip" style="max-width:780px"><b>隐私提示：</b>本应用不包含网络访问权限，不会把扫描结果、命令内容或收发日志发送到任何服务器。详见<a href="privacy.html">隐私政策</a>。</div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>&copy; <span data-year>2026</span> BLE 串口调试助手</span>
+    <span class="spacer"></span>
+    <span class="footer-links">
+      <a href="about.html">关于</a>
+      <a href="guide.html">使用说明</a>
+      <a href="privacy.html">隐私政策</a>
+      <a href="en/index.html">English</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

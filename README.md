@@ -1,0 +1,88 @@
+# BLE Serial Debugger — 上架支持站点
+
+为 Flutter 应用 `ble_serial_debugger`（BLE 串口调试助手）提供上架所需的公开网页：**关于 / 使用说明 / 隐私政策**，中英双语，纯静态 HTML，托管在 GitHub Pages。
+
+本仓库是**独立的网站仓库**，只包含静态站点，不包含 Flutter 源码。原工程的私有 GitLab 远端（`ylw.zhaoxw.cn`）不受影响。
+
+## 目录结构
+
+```
+.
+├── index.html          首页（应用概览 + 三个入口）
+├── about.html          关于应用 / Support URL
+├── guide.html          使用说明
+├── privacy.html        隐私政策（商店必填）
+├── en/
+│   ├── index.html      Home
+│   ├── about.html      About
+│   ├── guide.html      User Guide
+│   └── privacy.html    Privacy Policy (English)
+├── assets/
+│   ├── style.css       共享样式（含深色模式与响应式）
+│   ├── app.js          导航高亮 / 目录滚动 / 复制链接
+│   └── favicon.svg
+├── scripts/
+│   └── publish.sh      一键创建 GitHub 仓库 + 推送 + 开启 Pages
+├── .nojekyll           跳过 Jekyll，直接发布静态文件
+└── .gitignore
+```
+
+## 商店提交用的 URL 清单
+
+在 GitHub Pages 发布后（`https://<OWNER>.github.io/<REPO>/`），可提交：
+
+| 用途 | 中文 | English |
+| --- | --- | --- |
+| 隐私政策 URL（必填） | `.../privacy.html` | `.../en/privacy.html` |
+| 支持 / 关于 URL | `.../about.html` | `.../en/about.html` |
+| 使用说明 | `.../guide.html` | `.../en/guide.html` |
+| 首页 | `.../index.html` | `.../en/index.html` |
+
+App Store「App Privacy」与 Google Play「Data safety」均可申报为 **「不收集数据 / Data Not Collected」**，依据见 `privacy.html` 第 2、5 节。
+
+## 本地预览
+
+任意静态服务器即可，直接双击 HTML 也能看（相对路径均为站内链接）：
+
+```bash
+cd E:/flutter_app/ble_serial_debugger_site
+python -m http.server 8000
+# 打开 http://localhost:8000/
+```
+
+## 一键发布
+
+需要一个带 `repo` 权限的 GitHub Personal Access Token（PAT）。Token 只用于本次 API 调用与推送，**不会写入任何文件，也不会保存进 `.git/config`**。
+
+```bash
+GITHUB_OWNER=<你的用户名> GITHUB_REPO=ble_serial_debugger_site \
+  GITHUB_TOKEN=<PAT> bash scripts/publish.sh
+```
+
+脚本会依次：校验 Token → 创建公开仓库（已存在则跳过）→ 设置干净的 `origin` 远端 → 推送 `main` → 开启 GitHub Pages（源为 `main` 分支根目录）→ 打印可直接提交的 URL。
+
+也可以手动操作：在 GitHub 新建空公开仓库 → `Settings → Pages → Source: Deploy from a branch / main / (root)`。
+
+## 内容依据（务必与实际版本保持一致）
+
+隐私政策与权限说明依据当前源码逐项核对，主要事实：
+
+- `android/app/src/main/AndroidManifest.xml` **未声明 `android.permission.INTERNET`**（release 版本不联网）；`debug` / `profile` 变体保留了 Flutter 模板自带的该权限，仅用于本机热重载，不会随上架版本分发。隐私政策中已如实注明。代码中无任何网络请求、分析 / 广告 / 崩溃上报 SDK。
+- Android 12+：`BLUETOOTH_SCAN`（带 `neverForLocation`）、`BLUETOOTH_CONNECT`；Android 11 及以下：蓝牙 + `ACCESS_FINE/COARSE_LOCATION`（`maxSdkVersion=30`），仅为系统扫描要求，应用不调用定位 API。
+- iOS：`NSBluetoothAlwaysUsageDescription`、`NSBluetoothPeripheralUsageDescription`、`NSLocationWhenInUseUsageDescription`，应用不使用 Core Location。
+- 本地持久化仅 `shared_preferences`：快捷命令按钮、扫描过滤条件。
+- 扫描结果、收发日志（最多 500 条）只在内存，退出即消失。
+
+## 发布前需要确认 / 替换的字段
+
+修改后重新提交即可生效：
+
+1. **联系邮箱**：站点内所有 `zhaoxwxl@sina.cn`（中文 / 英文共 8 处），来自本地 git 配置，请确认是否为对外支持邮箱。
+2. **开发者 / 发布者名称**：站点未写具体主体，请与应用商店开发者账号保持一致；如需可在 `about.html` / `en/about.html` 的「应用信息」中补充。
+3. **生效日期与版本**：两版隐私政策顶部均为 `2026-12-03`，应用版本 `1.0.0`；版本升级后同步更新。
+4. **应用标识（原工程）**：`android/app/build.gradle.kts` 中 `applicationId` 仍为 `com.example.ble_serial_debugger`，`AndroidManifest` 中 `android:label` 仍为 `ble_serial_debugger`。**上架前必须替换为自己的包名与应用名**，否则应用商店可能拒绝或出现重名冲突。iOS 的 `CFBundleDisplayName` 已是 `Ble Serial Debugger`。
+5. **双语一致性**：修改任一语言的内容时，请同步更新另一语言版本。
+
+## 维护
+
+页面无构建步骤、无外部依赖、无 CDN；改完 HTML/CSS 直接 `git commit && git push`，GitHub Pages 会在约一分钟内更新。`.nojekyll` 确保下划线目录等不会被 Jekyll 忽略。

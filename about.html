@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于应用 — BLE 串口调试助手</title>
+<meta name="description" content="BLE 串口调试助手的应用信息、支持平台、主要功能、隐私标签与技术支持联系方式。">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7.5 17.5 16.5 12 21V3l5.5 4.5L6.5 16.5"/></svg></span>
+      <span>BLE 串口调试<span class="brand-sub">BLE Serial Debugger</span></span>
+    </a>
+    <button class="menu-btn" type="button">&#9776;</button>
+    <nav class="nav">
+      <a data-page="index.html" href="index.html">首页</a>
+      <a data-page="about.html" href="about.html">关于</a>
+      <a data-page="guide.html" href="guide.html">使用说明</a>
+      <a data-page="privacy.html" href="privacy.html">隐私政策</a>
+    </nav>
+    <span class="lang-switch"><a class="active" href="about.html">中文</a><a href="en/about.html">EN</a></span>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>关于应用</h1>
+    <p class="meta">版本 1.0.0 · 最后更新：2026 年 12 月 3 日 · <a href="en/about.html">English version</a></p>
+    <p class="lead">BLE 串口调试助手是一款面向嵌入式开发者、硬件工程师和电子爱好者的低功耗蓝牙串口调试工具，用于在手机上扫描、连接 BLE 透传模块并收发指令与数据。</p>
+  </div>
+</div>
+
+<div class="wrap doc-layout">
+  <aside class="toc">
+    <p class="toc-title">本页目录</p>
+    <a href="#info">应用信息</a>
+    <a href="#purpose">适用场景</a>
+    <a href="#features">主要功能</a>
+    <a href="#privacy">隐私与权限</a>
+    <a href="#label">商店隐私标签</a>
+    <a href="#support">技术支持</a>
+  </aside>
+
+  <article class="article">
+    <h2 id="info">应用信息</h2>
+    <div class="kv-list">
+      <div class="kv"><b>应用名称</b><span>BLE 串口调试助手 / BLE Serial Debugger</span></div>
+      <div class="kv"><b>当前版本</b><span>1.0.0（构建号 +1）</span></div>
+      <div class="kv"><b>支持平台</b><span>Android 7.0（API 24）及以上、iOS；界面固定竖屏</span></div>
+      <div class="kv"><b>应用类型</b><span>工具类 · 本地 BLE 调试工具</span></div>
+      <div class="kv"><b>账号与付费</b><span>无需注册或登录；无广告；无应用内购买；无订阅</span></div>
+      <div class="kv"><b>网络访问</b><span>不需要，应用不申请网络权限，也不发起任何网络请求</span></div>
+      <div class="kv"><b>开发技术</b><span>Flutter / Dart；BLE 通信使用 flutter_blue_plus，本地设置使用 shared_preferences</span></div>
+      <div class="kv"><b>兼容协议</b><span>Nordic UART Service (6E400001) 及 FFE1 / FFE9 / FFE4 等常见 BLE 透传特征，也支持手动选择自定义 UUID</span></div>
+    </div>
+
+    <h2 id="purpose">适用场景</h2>
+    <p>本应用用于与具备 BLE UART 透传能力的设备通信，典型对象包括 NRF52 系列、ESP32、HM-10 / JDY 等串口透传模块，以及采用自定义服务和特征的 BLE 设备。它适合：</p>
+    <ul>
+      <li>在硬件原型阶段验证模块是否正常广播、能否建立连接；</li>
+      <li>向设备发送 AT 指令或二进制帧，并观察返回的原始数据；</li>
+      <li>把常用指令保存为快捷按钮，减少反复输入；</li>
+      <li>现场排查信号强度、特征 UUID、MTU 与分包相关的通信问题。</li>
+    </ul>
+    <div class="callout warn"><b>说明：</b>本应用是通用调试工具，不绑定任何特定厂商设备，不提供固件升级（OTA）、设备配网或数据云端同步功能。通过 BLE 收发的全部内容由您所连接的设备决定，请勿在调试过程中传输敏感信息。</div>
+
+    <h2 id="features">主要功能</h2>
+    <ul>
+      <li><strong>扫描与过滤：</strong>按名称关键字（支持多个、大小写不敏感）、RSSI 阈值和「隐藏无名设备」筛选，条件变更即时生效；信号值经过平滑处理，列表按强度排序。</li>
+      <li><strong>连接与服务发现：</strong>15 秒连接超时，连接后自动发现服务并列出全部可写特征与通知特征。</li>
+      <li><strong>自动识别串口特征：</strong>优先匹配 Nordic UART 的写入 6E400002 与通知 6E400003，其次匹配 FFE1 / FFE9 / FFE4、同服务可写特征，最后回退到第一个可写特征；自定义 UUID 可手动指定。</li>
+      <li><strong>数据收发：</strong>UTF-8 文本或十六进制 HEX 输入；文本可自动追加 <code>\r\n</code>；按 MTU-3 自动分包写入，Android 连接时请求 MTU 512。</li>
+      <li><strong>快捷命令：</strong>内置 6 个示例按钮，可新增、编辑、排序、删除并一键恢复默认；编辑器提供实时字节预览和 HEX 合法性校验。</li>
+      <li><strong>收发日志：</strong>带毫秒时间戳的 TX / RX 记录，文本 / HEX 显示切换、自动滚动开关、一键复制与清空；最多保留 500 条，仅存内存。</li>
+      <li><strong>断线处理：</strong>手动断开返回扫描页；意外掉线时停留在当前页并可选择「重新连接」（保留日志与特征设置）或「重新搜索」。</li>
+    </ul>
+    <p>逐步操作与排错请参阅<a href="guide.html">使用说明</a>。</p>
+
+    <h2 id="privacy">隐私与权限</h2>
+    <p>本应用<strong>不收集、不存储于服务器、不上传、不共享任何个人信息</strong>。应用没有网络访问权限，也没有账号体系、广告或第三方统计分析组件。扫描到的设备信息、您编辑的命令和收发日志全部停留在您的手机本地。</p>
+    <p>为使用蓝牙，系统会要求以下权限：</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>平台</th><th>系统权限</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>Android 12+</td><td>附近的设备（BLUETOOTH_SCAN / BLUETOOTH_CONNECT）</td><td>扫描并连接 BLE 设备。扫描权限带有 <code>neverForLocation</code> 标记，不用于定位。</td></tr>
+          <tr><td>Android 11 及以下</td><td>蓝牙权限与位置权限（ACCESS_FINE / COARSE_LOCATION）</td><td>系统要求 BLE 扫描必须声明位置权限。应用不调用定位 API，不读取、不记录位置信息。</td></tr>
+          <tr><td>iOS</td><td>蓝牙（NSBluetoothAlways / Peripheral）、位置使用说明</td><td>系统弹窗授权蓝牙；位置使用说明仅为兼容旧系统的扫描要求，应用不使用定位服务。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>完整条款请阅读<a href="privacy.html">隐私政策</a>。</p>
+
+    <h2 id="label">商店隐私标签</h2>
+    <div class="callout tip"><p><b>App Store「App Privacy」/ Google Play「Data safety」：</b>本应用可申报为<strong>「不收集数据 / Data Not Collected」</strong>。没有用于追踪您的标识符、没有联系人、没有位置、没有诊断或使用情况数据，也没有任何数据共享行为。</p></div>
+
+    <h2 id="support">技术支持</h2>
+    <p>使用中遇到问题、功能建议或需要反馈兼容性情况，请通过以下方式联系：</p>
+    <div class="kv-list">
+      <div class="kv"><b>联系邮箱</b><span><a href="mailto:zhaoxwxl@sina.cn">zhaoxwxl@sina.cn</a></span></div>
+      <div class="kv"><b>支持页面</b><span>本页（可作为应用商店的 Support URL 提交）</span></div>
+      <div class="kv"><b>回复语言</b><span>中文 / English</span></div>
+    </div>
+    <p>反馈时请尽量附上手机型号、系统版本、BLE 模块型号与服务 / 特征 UUID，以及问题复现步骤，有助于更快定位。</p>
+  </article>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>&copy; <span data-year>2026</span> BLE 串口调试助手</span>
+    <span class="spacer"></span>
+    <span class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="guide.html">使用说明</a>
+      <a href="privacy.html">隐私政策</a>
+      <a href="en/about.html">English</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

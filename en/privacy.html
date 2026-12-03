@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — BLE Serial Debugger</title>
+<meta name="description" content="Privacy Policy for BLE Serial Debugger: no personal data is collected, stored on a server, uploaded or shared. Local data and Bluetooth/location permissions explained.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7.5 17.5 16.5 12 21V3l5.5 4.5L6.5 16.5"/></svg></span>
+      <span>BLE Serial Debugger<span class="brand-sub">BLE 串口调试助手</span></span>
+    </a>
+    <button class="menu-btn" type="button">&#9776;</button>
+    <nav class="nav">
+      <a data-page="index.html" href="index.html">Home</a>
+      <a data-page="about.html" href="about.html">About</a>
+      <a data-page="guide.html" href="guide.html">User Guide</a>
+      <a data-page="privacy.html" href="privacy.html">Privacy Policy</a>
+    </nav>
+    <span class="lang-switch"><a href="../privacy.html">中文</a><a class="active" href="privacy.html">EN</a></span>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective date: December 3, 2026 · Last updated: December 3, 2026 · <a href="../privacy.html">中文版本</a></p>
+    <p class="lead">BLE Serial Debugger (the "App") is a Bluetooth debugging tool that runs entirely on your device. This policy explains what data the App handles, which system permissions it uses, and the control you have over your data.</p>
+  </div>
+</div>
+
+<div class="wrap doc-layout">
+  <aside class="toc">
+    <p class="toc-title">On this page</p>
+    <a href="#summary">1. Overview</a>
+    <a href="#collect">2. What we do not collect</a>
+    <a href="#local">3. Data stored on your device</a>
+    <a href="#memory">4. Memory-only data</a>
+    <a href="#permissions">5. System permissions</a>
+    <a href="#thirdparty">6. Third-party components</a>
+    <a href="#sharing">7. Sharing & disclosure</a>
+    <a href="#security">8. Security & retention</a>
+    <a href="#children">9. Children's privacy</a>
+    <a href="#rights">10. Your rights & choices</a>
+    <a href="#changes">11. Changes to this policy</a>
+    <a href="#contact">12. Contact us</a>
+  </aside>
+
+  <article class="article">
+    <div class="copy-bar">
+      <span>Use this page URL as the Privacy Policy URL in your store listing:</span>
+      <span class="url">privacy.html</span>
+      <button type="button" class="btn btn-ghost" data-copy-url="self" data-done="Copied">Copy link</button>
+    </div>
+
+    <h2 id="summary">1. Overview</h2>
+    <div class="callout tip"><p><b>In short:</b> The App <strong>does not collect any personal information</strong>. It has no internet permission and no networking capability, no server, no account system, and never sends data to the developer or to any third party. Your commands, scan results and TX/RX logs stay on your device.</p></div>
+    <p>This policy applies to the Android and iOS versions of BLE Serial Debugger. By using the App you acknowledge that you have read and understood this policy. If you do not agree, please stop using and uninstall the App.</p>
+
+    <h2 id="collect">2. What we do not collect</h2>
+    <p>The App does not collect, record, upload or link any of the following:</p>
+    <ul>
+      <li>Names, email addresses, phone numbers, contacts, photos, calendar entries, files or any other personal information;</li>
+      <li>Device identifiers used for tracking (advertising ID, IMEI, uploaded MAC addresses), account data or login credentials;</li>
+      <li>Precise or approximate location, Wi-Fi information, motion or sensor data;</li>
+      <li>Usage analytics, crash reports, performance diagnostics, user profiles or behavioural tracking;</li>
+      <li>Any BLE payload you send to or receive from a connected device.</li>
+    </ul>
+    <p>The App also contains no advertising SDK, analytics SDK, crash-reporting SDK, push service, social sign-in, in-app purchases, cloud sync or any feature that contacts an external server. The code contains no network requests, and the release Android manifest does not declare <code>android.permission.INTERNET</code>. Only the development-only debug / profile build variants retain that permission from the Flutter template for local hot reload and debugging; it is not part of the distributed store build.</p>
+
+    <h2 id="local">3. Data stored on your device</h2>
+    <p>So that your preferences survive an app restart, the App uses the operating system's local preference store (SharedPreferences on Android / UserDefaults on iOS, via <code>shared_preferences</code>) to save the following <strong>on-device only, never uploaded</strong> data:</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>Data</th><th>Contents</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>Quick-command buttons</td><td>Button label, command text, text/HEX format, whether <code>\r\n</code> is appended</td><td>Keep your custom command buttons available for one-tap sending</td></tr>
+          <tr><td>Scan filters</td><td>Name keywords, RSSI threshold, "hide unnamed devices" toggle</td><td>Restore your filtering preferences on the next launch</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>This data is entered by you, written only to the App's private storage, is not readable by other apps, and is not synced to any cloud service or backed up to the developer. Uninstalling the App or clearing its data in system settings deletes all of it; the in-app "Restore default buttons" action also resets the command list.</p>
+
+    <h2 id="memory">4. Memory-only data</h2>
+    <p>While running, the App temporarily keeps the following data in memory. It is <strong>never written to disk, never saved to a file and never exported automatically</strong>:</p>
+    <ul>
+      <li><strong>BLE scan results:</strong> advertised device names, system-provided device IDs (MAC on Android, a system UUID on iOS), RSSI values and last-seen timestamps. These are discarded when the scan stops, the page is left or the App exits.</li>
+      <li><strong>TX/RX log:</strong> bytes you send and bytes received from the device, with timestamps, capped at the most recent 500 entries. The log is cleared when a new device connection is established and disappears when the App exits.</li>
+      <li><strong>Current connection state:</strong> device name, service and characteristic UUIDs, MTU, the selected write/notify characteristics, and a temporary device reference used by "Reconnect" after an unexpected disconnect.</li>
+    </ul>
+    <p>The App offers a "Copy log" action, but it is triggered solely by you and writes only to the system clipboard. The App never reads the clipboard and performs no background copying.</p>
+
+    <h2 id="permissions">5. System permissions</h2>
+    <p>The App requests only the Bluetooth-related permissions needed for BLE debugging. The operating system prompts for them when scanning or connecting. You may revoke them at any time in system settings; scanning and connecting will then be unavailable, while the App itself still opens.</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>Platform</th><th>Declared permissions</th><th>Actual use & notes</th></tr></thead>
+        <tbody>
+          <tr><td>Android 12 (API 31) and above</td><td><code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code></td><td>Discover nearby BLE devices and connect to them. <code>BLUETOOTH_SCAN</code> carries the <code>neverForLocation</code> flag, explicitly declaring that it is <strong>not used to derive location</strong>.</td></tr>
+          <tr><td>Android 11 (API 30) and below</td><td><code>BLUETOOTH</code>, <code>BLUETOOTH_ADMIN</code>, <code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code> (all limited by <code>maxSdkVersion=30</code>)</td><td>Older Android versions require a location permission to be declared before BLE scan results are delivered. The App <strong>never calls any location API and never reads, computes, stores or uploads location data</strong>; the permission exists only to satisfy the system scan requirement.</td></tr>
+          <tr><td>iOS</td><td><code>NSBluetoothAlwaysUsageDescription</code>, <code>NSBluetoothPeripheralUsageDescription</code>, <code>NSLocationWhenInUseUsageDescription</code></td><td>Text shown in the first-use Bluetooth permission dialog. The location usage description is retained only for compatibility with older system scan requirements; the App does not request location authorisation and does not use Core Location.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>BLE hardware is declared as optional (<code>bluetooth_le required="false"</code>) and the interface is locked to portrait. No internet, camera, microphone, external storage, contacts, notifications or background location permissions are requested.</p>
+
+    <h2 id="thirdparty">6. Third-party components</h2>
+    <p>The App uses the open-source components below. All of them run locally on the device and include no data-upload functionality:</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>Component</th><th>Purpose</th><th>Data handling</th></tr></thead>
+        <tbody>
+          <tr><td>flutter_blue_plus</td><td>BLE scanning, connection, service discovery, characteristic reads/writes and notifications</td><td>Communicates directly with nearby devices through system Bluetooth APIs; contacts no server</td></tr>
+          <tr><td>shared_preferences</td><td>Stores quick commands and scan filters</td><td>Writes only to the App's private local storage</td></tr>
+          <tr><td>Flutter / Dart framework</td><td>UI and runtime</td><td>Collects no usage data; no analytics or crash-reporting service is integrated</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="sharing">7. Sharing, selling and disclosure</h2>
+    <p>Because the App collects and holds no user data, it <strong>does not share, sell, rent or disclose personal information to any third party</strong>, and no cross-border transfer takes place. If a lawful authority were to request user data, the developer would have none to provide.</p>
+    <p>Please note that data you send over BLE reaches the device you intentionally connect to, and radio transmissions may be observable in the surrounding wireless environment. This is inherent to Bluetooth communication and outside the scope of this policy; avoid transmitting sensitive content while debugging.</p>
+
+    <h2 id="security">8. Security and retention</h2>
+    <p>The strongest protection is that data never leaves the device: there is no server-side database, no remote API and no copy of user data that could be breached. Local preferences are protected by the operating system's app sandbox, and in-memory logs are reclaimed by the system when the App exits.</p>
+    <p>Retention is entirely under your control: local preferences persist until you clear app data or uninstall; in-memory logs and scan results disappear at the end of the session. Since the developer holds no copies, there is no remote deletion process and none is required.</p>
+
+    <h2 id="children">9. Children's privacy</h2>
+    <p>The App collects no personal information and contains no ads, in-app purchases, social features or links to external content. It therefore does not knowingly collect personal information from children. If a guardian believes a data issue has arisen while a child uses the App, please contact us using the address below and we will help clarify and resolve it.</p>
+
+    <h2 id="rights">10. Your rights and choices</h2>
+    <ul>
+      <li><strong>Access and deletion:</strong> all local settings can be viewed and edited in the App; use "Restore default buttons" to reset commands, the log "Clear" button to empty memory-only logs, or clear app data / uninstall the App in system settings for complete removal.</li>
+      <li><strong>Permission control:</strong> grant or revoke Bluetooth (and, on older systems, location) permission at any time in system settings.</li>
+      <li><strong>Withdrawing consent:</strong> simply stop using and uninstall the App. No notice to the developer is required, and no remote record remains.</li>
+      <li><strong>Data portability:</strong> the developer holds none of your data; if you want an export, use "Copy log" to place the current log on the clipboard and save it yourself.</li>
+    </ul>
+
+    <h2 id="changes">11. Changes to this policy</h2>
+    <p>If a future release adds functionality that changes how data is handled, we will publish the revised policy on this page, update the "Effective date" and "Last updated" dates above, and update the corresponding app store privacy labels. If networking or data collection is ever added, the App will clearly notify you in advance and request your consent again.</p>
+
+    <h2 id="contact">12. Contact us</h2>
+    <p>For questions, comments or complaints about this policy or the App's data practices, please contact:</p>
+    <div class="kv-list">
+      <div class="kv"><b>Email</b><span><a href="mailto:zhaoxwxl@sina.cn">zhaoxwxl@sina.cn</a></span></div>
+      <div class="kv"><b>App name</b><span>BLE Serial Debugger / BLE 串口调试助手</span></div>
+      <div class="kv"><b>Related pages</b><span><a href="about.html">About</a> · <a href="guide.html">User Guide</a></span></div>
+    </div>
+    <hr>
+    <p style="font-size:13.5px;color:var(--muted)">This is the official Privacy Policy for BLE Serial Debugger. The English and <a href="../privacy.html">Chinese</a> versions are intended to be equivalent; in the event of any inconsistency, the Chinese version prevails.</p>
+  </article>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>&copy; <span data-year>2026</span> BLE Serial Debugger</span>
+    <span class="spacer"></span>
+    <span class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="guide.html">User Guide</a>
+      <a href="../privacy.html">中文</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

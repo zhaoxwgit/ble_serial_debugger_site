@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 — BLE 串口调试助手</title>
+<meta name="description" content="BLE 串口调试助手隐私政策：不收集、不上传、不共享任何个人信息；说明本地存储的数据与蓝牙/位置权限的实际用途。">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7.5 17.5 16.5 12 21V3l5.5 4.5L6.5 16.5"/></svg></span>
+      <span>BLE 串口调试<span class="brand-sub">BLE Serial Debugger</span></span>
+    </a>
+    <button class="menu-btn" type="button">&#9776;</button>
+    <nav class="nav">
+      <a data-page="index.html" href="index.html">首页</a>
+      <a data-page="about.html" href="about.html">关于</a>
+      <a data-page="guide.html" href="guide.html">使用说明</a>
+      <a data-page="privacy.html" href="privacy.html">隐私政策</a>
+    </nav>
+    <span class="lang-switch"><a class="active" href="privacy.html">中文</a><a href="en/privacy.html">EN</a></span>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>隐私政策</h1>
+    <p class="meta">生效日期：2026 年 12 月 3 日 · 最后更新：2026 年 12 月 3 日 · <a href="en/privacy.html">English version</a></p>
+    <p class="lead">BLE 串口调试助手（以下简称「本应用」）是一款纯本地运行的蓝牙调试工具。本政策说明本应用处理哪些数据、使用哪些系统权限，以及您对这些数据的控制方式。</p>
+  </div>
+</div>
+
+<div class="wrap doc-layout">
+  <aside class="toc">
+    <p class="toc-title">本页目录</p>
+    <a href="#summary">一、概述</a>
+    <a href="#collect">二、我们不收集什么</a>
+    <a href="#local">三、保存在本机的数据</a>
+    <a href="#memory">四、仅存于内存的数据</a>
+    <a href="#permissions">五、系统权限说明</a>
+    <a href="#thirdparty">六、第三方组件</a>
+    <a href="#sharing">七、共享与披露</a>
+    <a href="#security">八、安全与删除</a>
+    <a href="#children">九、儿童隐私</a>
+    <a href="#rights">十、您的权利</a>
+    <a href="#changes">十一、政策变更</a>
+    <a href="#contact">十二、联系我们</a>
+  </aside>
+
+  <article class="article">
+    <div class="copy-bar">
+      <span>商店提交可使用本页链接作为「隐私政策 URL」：</span>
+      <span class="url" id="policy-url">privacy.html</span>
+      <button type="button" class="btn btn-ghost" data-copy-url="self" data-done="已复制">复制链接</button>
+    </div>
+
+    <h2 id="summary">一、概述</h2>
+    <div class="callout tip"><p><b>简明结论：</b>本应用<strong>不收集任何个人信息</strong>。应用不包含网络访问权限，不具备联网能力，没有服务器、没有账号体系，也不会向开发者或任何第三方发送数据。您编辑的命令、扫描结果与收发日志全部只存在于您的设备上。</p></div>
+    <p>本政策适用于 BLE 串口调试助手在 Android 与 iOS 设备上运行的版本。使用本应用即表示您已阅读并理解本政策。若您不同意，请停止使用并卸载本应用。</p>
+
+    <h2 id="collect">二、我们不收集什么</h2>
+    <p>本应用不会收集、记录、上传或关联以下任何信息：</p>
+    <ul>
+      <li>姓名、邮箱、电话号码、通讯录、照片、日历、文件或任何其他个人资料；</li>
+      <li>设备标识符（如广告 ID、IMEI、MAC 地址上传）、账号或登录凭据；</li>
+      <li>精确或粗略地理位置、Wi-Fi 信息、运动与传感器数据；</li>
+      <li>应用使用情况统计、崩溃日志、性能分析、用户画像或行为追踪数据；</li>
+      <li>您输入或收发的任何 BLE 数据内容。</li>
+    </ul>
+    <p>本应用同时不含：广告 SDK、数据分析 SDK、崩溃上报 SDK、推送服务、社交登录、应用内购买、云端同步，以及任何跳转到外部服务器的功能。应用代码中不包含网络请求，正式发布（release）版本的 Android 清单亦未声明 <code>android.permission.INTERNET</code>。仅开发阶段的 debug / profile 构建变体保留了 Flutter 模板自带的该权限，用于本机热重载与调试，不会包含在上架版本中。</p>
+
+    <h2 id="local">三、保存在本机的数据</h2>
+    <p>为了让您的设置在下次启动时仍然可用，本应用通过操作系统提供的本地偏好存储（Android 的 SharedPreferences / iOS 的 UserDefaults，由 <code>shared_preferences</code> 组件封装）保存以下<strong>仅存于设备、不上传</strong>的数据：</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>数据项</th><th>内容</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>快捷命令按钮</td><td>按钮名称、命令文本、文本 / HEX 格式、是否自动追加 <code>\r\n</code></td><td>保存您自定义的指令按钮，便于一键发送</td></tr>
+          <tr><td>扫描过滤条件</td><td>名称关键字、RSSI 阈值、是否隐藏无名设备</td><td>下次打开应用时沿用您的过滤偏好</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>这些数据由您主动输入，只写入应用自身的私有存储区，其他应用无法读取，也不会被同步到云端或备份到开发者处。卸载本应用或在系统设置中清除应用数据，即可将其全部删除；应用内「恢复默认按钮」也可重置命令列表。</p>
+
+    <h2 id="memory">四、仅存于内存的数据</h2>
+    <p>应用运行期间会在内存中临时保留以下数据，<strong>不会写入磁盘、不会生成文件、不会自动导出</strong>：</p>
+    <ul>
+      <li><strong>BLE 扫描结果：</strong>附近设备广播的名称、系统提供的设备 ID（Android 为 MAC，iOS 为系统 UUID）、信号强度 RSSI 与最后一次出现时间。停止扫描、离开页面或退出应用后不再保留。</li>
+      <li><strong>收发日志：</strong>您发送与设备返回的数据字节及时间戳，最多保留最近 500 条。建立新的设备连接时自动清空，退出应用后全部消失。</li>
+      <li><strong>当前连接信息：</strong>设备名、服务与特征 UUID、MTU、当前选中的写入 / 通知特征，以及意外掉线时用于「重新连接」的临时引用。</li>
+    </ul>
+    <p>应用提供「复制日志」功能，但复制动作完全由您主动触发，内容只写入系统剪贴板，由您自行决定粘贴到何处；本应用不会读取剪贴板，也不会在后台复制。</p>
+
+    <h2 id="permissions">五、系统权限说明</h2>
+    <p>本应用只申请完成 BLE 调试所必需的蓝牙相关权限。权限由操作系统在扫描 / 连接时弹出授权，您可以随时在系统设置中撤销；撤销后扫描与连接功能将不可用，但应用仍可打开。</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>平台</th><th>声明的权限</th><th>实际用途与说明</th></tr></thead>
+        <tbody>
+          <tr><td>Android 12（API 31）及以上</td><td><code>BLUETOOTH_SCAN</code>、<code>BLUETOOTH_CONNECT</code></td><td>扫描附近 BLE 设备并与之建立连接。<code>BLUETOOTH_SCAN</code> 带有 <code>neverForLocation</code> 标记，明确声明<strong>不用于推导位置</strong>。</td></tr>
+          <tr><td>Android 11（API 30）及以下</td><td><code>BLUETOOTH</code>、<code>BLUETOOTH_ADMIN</code>、<code>ACCESS_FINE_LOCATION</code>、<code>ACCESS_COARSE_LOCATION</code>（均限制 <code>maxSdkVersion=30</code>）</td><td>旧版 Android 系统要求 BLE 扫描必须声明位置权限，否则无法收到扫描结果。本应用<strong>不调用任何定位 API，不读取、不计算、不保存、不上传位置信息</strong>；位置权限的唯一作用是满足系统扫描条件。</td></tr>
+          <tr><td>iOS</td><td><code>NSBluetoothAlwaysUsageDescription</code>、<code>NSBluetoothPeripheralUsageDescription</code>、<code>NSLocationWhenInUseUsageDescription</code></td><td>用于首次使用时的蓝牙授权弹窗文案；位置使用说明为兼容旧系统的扫描要求而保留，本应用不请求定位授权、不使用 Core Location。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>此外，应用声明 BLE 硬件特性为可选（<code>bluetooth_le required="false"</code>），并锁定竖屏显示。除上述权限外，不申请网络、相机、麦克风、存储、通讯录、通知或后台定位权限。</p>
+
+    <h2 id="thirdparty">六、第三方组件</h2>
+    <p>本应用使用以下开源组件，它们均只在设备本地运行，不包含数据回传功能：</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>组件</th><th>用途</th><th>数据处理</th></tr></thead>
+        <tbody>
+          <tr><td>flutter_blue_plus</td><td>BLE 扫描、连接、服务发现、特征读写与通知订阅</td><td>通过系统蓝牙 API 与附近设备直接通信，不连接任何服务器</td></tr>
+          <tr><td>shared_preferences</td><td>保存快捷命令与扫描过滤条件</td><td>仅写入应用私有本地存储</td></tr>
+          <tr><td>Flutter / Dart 框架</td><td>应用界面与运行时</td><td>不收集使用情况数据；应用未集成任何分析或崩溃上报服务</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="sharing">七、共享、出售与披露</h2>
+    <p>由于本应用不收集、不持有任何用户数据，因此<strong>不会向任何第三方共享、出售、出租或披露个人信息</strong>，也不存在跨境传输。若执法机关依法提出数据请求，开发者亦无任何用户数据可供提供。</p>
+    <p>请注意：您在调试过程中通过 BLE 发送的数据会直接到达您主动连接的设备，并可能被该设备或其周边的无线环境接收。这属于蓝牙无线通信的固有特性，不受本隐私政策约束，请避免传输敏感内容。</p>
+
+    <h2 id="security">八、数据安全与留存</h2>
+    <p>最有效的安全措施是「数据不出设备」：本应用没有服务端数据库，没有远程接口，也没有可供攻击者窃取的用户数据副本。本地设置由操作系统的应用沙箱隔离保护，运行内存中的日志在应用退出后即被系统回收。</p>
+    <p>数据留存期完全由您控制：本地设置一直保留到您清除应用数据或卸载应用为止；内存中的日志与扫描结果在会话结束后消失。由于开发者不持有任何副本，无需也不存在远程数据删除流程。</p>
+
+    <h2 id="children">九、儿童隐私</h2>
+    <p>本应用不收集任何个人信息，不包含广告、应用内购买、社交功能或外部内容链接，因此不会有意收集儿童的个人信息。若监护人认为儿童在使用本应用过程中产生了任何数据问题，可通过下方邮箱联系，我们将协助说明与处理。</p>
+
+    <h2 id="rights">十、您的权利与选择</h2>
+    <ul>
+      <li><strong>访问与删除：</strong>应用内可直接查看和编辑全部本地设置；使用「恢复默认按钮」重置命令，使用日志区「清空」按钮清除内存日志，或在系统设置中清除应用数据 / 卸载应用彻底删除。</li>
+      <li><strong>权限管理：</strong>可在系统设置中随时授予或撤销蓝牙（及旧系统上的位置）权限。</li>
+      <li><strong>撤回同意：</strong>停止使用并卸载应用即可，无需通知开发者，也不会残留任何远程记录。</li>
+      <li><strong>数据可携带：</strong>开发者不持有您的数据；如需导出，可使用应用内「复制日志」将当前日志放入剪贴板自行保存。</li>
+    </ul>
+
+    <h2 id="changes">十一、政策变更</h2>
+    <p>若未来版本新增任何会改变数据处理方式的功能，我们会在本页面公布更新后的政策，并修改顶部的「生效日期」与「最后更新」日期，同时相应更新应用商店中的隐私标签。若新增联网或数据收集能力，将在应用内明确提示并再次征求您的同意。</p>
+
+    <h2 id="contact">十二、联系我们</h2>
+    <p>如对本隐私政策或本应用的数据处理方式有疑问、意见或投诉，请联系：</p>
+    <div class="kv-list">
+      <div class="kv"><b>联系邮箱</b><span><a href="mailto:zhaoxwxl@sina.cn">zhaoxwxl@sina.cn</a></span></div>
+      <div class="kv"><b>应用名称</b><span>BLE 串口调试助手 / BLE Serial Debugger</span></div>
+      <div class="kv"><b>相关页面</b><span><a href="about.html">关于应用</a> · <a href="guide.html">使用说明</a></span></div>
+    </div>
+    <hr>
+    <p style="font-size:13.5px;color:var(--muted)">本页为 BLE 串口调试助手的官方隐私政策，中文与 <a href="en/privacy.html">English</a> 版本内容一致；如两种语言版本理解上存在歧义，请以中文版本为准。</p>
+  </article>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>&copy; <span data-year>2026</span> BLE 串口调试助手</span>
+    <span class="spacer"></span>
+    <span class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="about.html">关于</a>
+      <a href="guide.html">使用说明</a>
+      <a href="en/privacy.html">English</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

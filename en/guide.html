@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User Guide — BLE Serial Debugger</title>
+<meta name="description" content="Complete user guide for BLE Serial Debugger: permissions, scan filters, connecting, UART characteristic setup, quick commands, TX/RX log, reconnect and troubleshooting.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7.5 17.5 16.5 12 21V3l5.5 4.5L6.5 16.5"/></svg></span>
+      <span>BLE Serial Debugger<span class="brand-sub">BLE 串口调试助手</span></span>
+    </a>
+    <button class="menu-btn" type="button">&#9776;</button>
+    <nav class="nav">
+      <a data-page="index.html" href="index.html">Home</a>
+      <a data-page="about.html" href="about.html">About</a>
+      <a data-page="guide.html" href="guide.html">User Guide</a>
+      <a data-page="privacy.html" href="privacy.html">Privacy Policy</a>
+    </nav>
+    <span class="lang-switch"><a href="../guide.html">中文</a><a class="active" href="guide.html">EN</a></span>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>User Guide</h1>
+    <p class="meta">Applies to version 1.0.0 · Last updated: December 3, 2026 · <a href="../guide.html">中文版本</a></p>
+    <p class="lead">This guide follows the actual workflow for connecting to a BLE passthrough module and exchanging data. The app is locked to portrait and has two screens — "BLE Device Scan" and "Send Data" — which switch automatically as the connection state changes.</p>
+  </div>
+</div>
+
+<div class="wrap doc-layout">
+  <aside class="toc">
+    <p class="toc-title">On this page</p>
+    <a href="#prepare">1. Before you start</a>
+    <a href="#permissions">2. Permissions & first launch</a>
+    <a href="#scan">3. Scanning & filtering</a>
+    <a href="#connect">4. Connecting</a>
+    <a href="#characteristics">5. UART characteristics</a>
+    <a href="#logs">6. TX/RX log</a>
+    <a href="#commands">7. Quick commands</a>
+    <a href="#free">8. Free-form send</a>
+    <a href="#disconnect">9. Disconnect & reconnect</a>
+    <a href="#faq">10. Troubleshooting</a>
+    <a href="#notes">11. Important notes</a>
+  </aside>
+
+  <article class="article">
+    <h2 id="prepare">1. Before you start</h2>
+    <ul>
+      <li>A phone with Bluetooth Low Energy support and system Bluetooth switched on;</li>
+      <li>A powered device that is advertising (discoverable) and not already connected to another phone or tool;</li>
+      <li>A device exposing a BLE UART service, e.g. Nordic UART Service (service <code>6E400001</code>, write <code>6E400002</code>, notify <code>6E400003</code>), or the <code>FFE1</code> / <code>FFE9</code> / <code>FFE4</code> characteristics common on HM-10 / JDY modules. Custom UUIDs can be selected manually;</li>
+      <li>Stay close to the device and avoid environments crowded with BLE devices.</li>
+    </ul>
+    <div class="callout"><b>Nothing else needed:</b> no account, network, cable, cloud service or extra permission plugin. The app works fully offline — see the <a href="privacy.html">Privacy Policy</a>.</div>
+
+    <h2 id="permissions">2. Permissions & first launch</h2>
+    <p>On the first visit to the scan screen, the OS prompts for permission depending on the version:</p>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>System</th><th>Permission to allow</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Android 12+</td><td>Nearby Devices (Bluetooth scan / connect)</td><td>Not related to location. The top banner offers a "Turn on" shortcut for system Bluetooth.</td></tr>
+          <tr><td>Android 11 and below</td><td>Location (required for BLE scanning) + Bluetooth</td><td>An OS requirement on older Android; the app never reads your location.</td></tr>
+          <tr><td>iOS</td><td>Bluetooth</td><td>If denied, re-enable it under Settings → Privacy & Security → Bluetooth.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If a banner reads "No Bluetooth permission, grant it in system settings" or "Bluetooth is off", resolve it first and then tap "Start scan".</p>
+
+    <h2 id="scan">3. Scanning & filtering</h2>
+    <p>Entering the scan screen automatically starts a scan that <strong>stops after 15 seconds</strong>. You can also toggle "Start scan / Stop scan" at the bottom or use the refresh icon in the top bar. The counter above the list shows how many devices were found and how many are displayed, plus the current scan state.</p>
+    <h3>Scan filter card</h3>
+    <ul>
+      <li><strong>Name keywords:</strong> separate multiple keywords with spaces, commas, Chinese commas, semicolons or Chinese semicolons. <strong>Any match</strong> is sufficient, matching is case-insensitive and applies to both device names and device IDs. Example: <code>UART, HM10, ESP32</code>. The clear icon empties the field.</li>
+      <li><strong>Signal strength:</strong> unlimited (-100 dBm) or ≥ -90 / -80 / -70 / -60 / -50 dBm to filter out distant or weak devices.</li>
+      <li><strong>Hide unnamed devices:</strong> hides devices that broadcast no name.</li>
+    </ul>
+    <p>Filters <strong>apply instantly — no rescan needed</strong>. The list is sorted by signal strength, and the badge on the right shows a smoothed RSSI (first-order low-pass filtering keeps readings from jumping). Tap a device to connect.</p>
+
+    <h2 id="connect">4. Connecting</h2>
+    <ol class="steps">
+      <li><b>Tap a device</b>The screen shows "Connecting and discovering serial services…" with a 15-second timeout.</li>
+      <li><b>Discover services</b>After connecting, all services and characteristics are enumerated and every writable / notifiable characteristic is collected; on Android an MTU of 512 is requested to increase the payload per packet.</li>
+      <li><b>Enter the data screen</b>Once discovery completes, the app switches to "Send Data" and the top bar shows the device name and ID.</li>
+    </ol>
+    <p>On connection failure, service discovery failure or a Bluetooth error, a floating message explains the reason and you return to the scan screen to try again.</p>
+
+    <h2 id="characteristics">5. UART characteristics</h2>
+    <p>The status bar at the top of the data screen shows the current write characteristic, notify characteristic, MTU and bytes per packet, e.g. <code>Write 6e400002 · Notify 6e400003 · MTU 512 / 509B per packet</code>. Tap the bar or the tune icon in the top right to open the "Serial characteristic settings" sheet.</p>
+    <h3>Auto-detection order</h3>
+    <ul>
+      <li><strong>Write (TX):</strong> Nordic UART <code>6E400002</code> → a custom writable characteristic under the NUS service → <code>FFE1</code> → <code>FFE9</code> → a writable characteristic in the same service as the notify characteristic → the first writable characteristic.</li>
+      <li><strong>Notify (RX):</strong> <code>6E400003</code> → <code>FFE1</code> → <code>FFE4</code> → the first notifiable characteristic.</li>
+    </ul>
+    <p>Each dropdown lists candidates as <code>#index  8-character UUID prefix  properties</code> (read / write / write-without-response / notify / indicate). If your device uses custom UUIDs or auto-detection picked the wrong one, select them manually; <strong>changing the notify characteristic immediately re-subscribes</strong> to notifications.</p>
+    <div class="callout warn"><b>Note:</b> "No writable characteristic found, cannot send data" or "No notify characteristic found, sending only" means the device's GATT definition lacks those properties — usually a firmware configuration issue to fix on the device side.</div>
+    <p>Outgoing data is split automatically at <code>MTU - 3</code> bytes (20–512 bytes), so long payloads need no manual chunking. For write-without-response characteristics a 20 ms gap is inserted between consecutive packets to reduce loss.</p>
+
+    <h2 id="logs">6. TX/RX log</h2>
+    <ul>
+      <li>Each line reads <code>[HH:mm:ss.mmm] TX/RX content</code>, with <strong>TX in blue</strong> and <strong>RX in green</strong>.</li>
+      <li>Tap "Text / HEX" to switch views: text decodes UTF-8 and escapes <code>\r</code>, <code>\n</code>, <code>\t</code>; HEX shows uppercase, space-separated bytes.</li>
+      <li>Toggle auto-scroll, copy the whole log to the system clipboard, or clear it with one tap.</li>
+      <li>Only the latest <strong>500 entries</strong> are kept, in memory only; a new connection clears them and they disappear when the app exits. Nothing is written to files or uploaded.</li>
+    </ul>
+
+    <h2 id="commands">7. Quick commands</h2>
+    <p>The "Quick commands" area shows frequently used commands as a two-column grid. <strong>Tap to send</strong>; <strong>long-press</strong> for a menu to edit, move up, move down or delete. All changes are saved locally and survive restarts.</p>
+    <h3>Six default buttons</h3>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>Button</th><th>Payload</th><th>Format</th></tr></thead>
+        <tbody>
+          <tr><td>Query version</td><td><code>AT+VER?</code> + <code>\r\n</code></td><td>Text</td></tr>
+          <tr><td>Query status</td><td><code>AT+STATE?</code> + <code>\r\n</code></td><td>Text</td></tr>
+          <tr><td>LED on</td><td><code>AT+LED=1</code> + <code>\r\n</code></td><td>Text</td></tr>
+          <tr><td>LED off</td><td><code>AT+LED=0</code> + <code>\r\n</code></td><td>Text</td></tr>
+          <tr><td>Handshake (HEX)</td><td><code>AA 55 01 00 55 AA</code></td><td>Hexadecimal</td></tr>
+          <tr><td>Reboot device</td><td><code>AT+RESET</code> + <code>\r\n</code></td><td>Text</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn"><b>Caution:</b> The default commands are examples only and may not be supported by your device — adapt them to your protocol. "More → Restore default buttons" overwrites all custom buttons and asks for confirmation first.</div>
+    <h3>Add / edit a button</h3>
+    <ul>
+      <li><strong>Button label:</strong> shown on the first line, keep it short; <strong>Command content:</strong> supports multiple lines.</li>
+      <li><strong>Format:</strong> "Text (UTF-8)" or "Hexadecimal HEX". In text mode you can enable <strong>auto-append <code>\r\n</code></strong> (most AT commands need a terminator).</li>
+      <li><strong>HEX syntax:</strong> accepts <code>AA 55 01</code>, <code>0xAA,0x55</code>, <code>AA-55</code> and similar separators/prefixes; input is normalised before byte parsing.</li>
+      <li><strong>Byte preview:</strong> shows the final HEX bytes and byte count live; empty input, an odd number of hex digits or invalid characters produce an inline error and cannot be saved.</li>
+    </ul>
+
+    <h2 id="free">8. Free-form send</h2>
+    <p>The "Free send" card at the bottom accepts any one-off payload. Tap "Text / HEX" to switch format, use the toggle in text mode to auto-append <code>\r\n</code>, then press Enter or the send button. Content entered here is not saved as a button.</p>
+
+    <h2 id="disconnect">9. Disconnect & reconnect</h2>
+    <ul>
+      <li><strong>Manual disconnect:</strong> tap "Disconnect" in the top bar or press the system back button; this returns to the scan screen without a dialog.</li>
+      <li><strong>Unexpected link loss:</strong> (out of range, device powered off, system Bluetooth disabled) the data screen stays visible but is dimmed, and a dialog appears that cannot be dismissed by tapping outside — you must choose one of two actions.</li>
+      <li><strong>Reconnect:</strong> reconnects to the same device directly and <strong>keeps the log and characteristic selection</strong>; if it fails, the dialog lets you retry.</li>
+      <li><strong>Rescan:</strong> clears the cached device information, returns to the scan screen and starts a fresh scan.</li>
+    </ul>
+
+    <h2 id="faq">10. Troubleshooting</h2>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>Symptom</th><th>What to check</th></tr></thead>
+        <tbody>
+          <tr><td>No devices found</td><td>Confirm system Bluetooth is on and permission granted; the device is advertising and not connected elsewhere; relax name keywords and RSSI threshold, turn off "hide unnamed devices"; the scan stops after 15 seconds, so tap "Start scan" again; move closer.</td></tr>
+          <tr><td>Connection fails or times out</td><td>The device may be occupied, low on battery or too far away; power-cycle the module; some modules require pairing in system settings first.</td></tr>
+          <tr><td>"No writable characteristic found" when sending</td><td>Open "Serial characteristic settings" and select a write (TX) characteristic manually. An empty list means the device exposes none — check its GATT configuration.</td></tr>
+          <tr><td>Can send but receive nothing</td><td>Select the correct notify (RX) characteristic; switching re-subscribes automatically. The device must also enable notify/indicate and actually transmit data.</td></tr>
+          <tr><td>Command sent, device does not respond</td><td>Most text commands need a terminator — enable "auto-append \r\n"; check whether the protocol expects UTF-8 text or a binary frame (use HEX); verify the selected TX characteristic.</td></tr>
+          <tr><td>Garbled text or data</td><td>Switch to HEX view for non-UTF-8 payloads; for HEX input confirm an even number of digits with no invalid characters.</td></tr>
+          <tr><td>Long data arrives incomplete</td><td>The app already chunks at MTU-3; if problems persist, shorten each payload or check the device's receive buffer and flow control. The status bar shows the current MTU and bytes per packet.</td></tr>
+          <tr><td>UI slows down with many log lines</td><td>The log is capped at 500 entries; tap "Clear log", and disable auto-scroll for manual inspection.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="notes">11. Important notes</h2>
+    <ul>
+      <li>This is a debugging tool: payloads are not validated or restricted, and an incorrect command may reboot the device or change its state. Follow your device protocol carefully (especially the "Reboot device" default button).</li>
+      <li>The interface is portrait-only. Backgrounding the app or having the OS kill it drops the connection; scan and connect again.</li>
+      <li>The app has no internet access and uploads nothing; BLE is a radio broadcast medium, so avoid transmitting sensitive information while debugging.</li>
+      <li>Still stuck? Use the email on the <a href="about.html#support">support page</a> and include your phone model, OS version and the device UUIDs.</li>
+    </ul>
+  </article>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>&copy; <span data-year>2026</span> BLE Serial Debugger</span>
+    <span class="spacer"></span>
+    <span class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="../guide.html">中文</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

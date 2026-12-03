@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLE Serial Debugger — About, User Guide & Privacy Policy</title>
+<meta name="description" content="Official site for BLE Serial Debugger: about the app, a complete user guide, and the privacy policy. No internet access, no data collected.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7.5 17.5 16.5 12 21V3l5.5 4.5L6.5 16.5"/></svg></span>
+      <span>BLE Serial Debugger<span class="brand-sub">BLE 串口调试助手</span></span>
+    </a>
+    <button class="menu-btn" type="button">&#9776;</button>
+    <nav class="nav">
+      <a data-page="index.html" href="index.html">Home</a>
+      <a data-page="about.html" href="about.html">About</a>
+      <a data-page="guide.html" href="guide.html">User Guide</a>
+      <a data-page="privacy.html" href="privacy.html">Privacy Policy</a>
+    </nav>
+    <span class="lang-switch"><a href="../index.html">中文</a><a class="active" href="index.html">EN</a></span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">BLE UART · Serial Passthrough Debugging</span>
+    <h1>BLE Serial Debugger</h1>
+    <p class="lead">A mobile tool for discovering, connecting to and debugging Bluetooth Low Energy (BLE) serial / UART passthrough modules. It auto-detects the Nordic UART Service and common passthrough characteristics, and supports text and HEX transfer, editable quick-command buttons, a TX/RX log, and reconnect after link loss.</p>
+    <div class="badges">
+      <span class="badge"><span class="dot"></span>No internet access</span>
+      <span class="badge"><span class="dot"></span>No data collected</span>
+      <span class="badge"><span class="dot"></span>No ads · No in-app purchases</span>
+      <span class="badge blue"><span class="dot"></span>No account required</span>
+      <span class="badge blue"><span class="dot"></span>Android / iOS</span>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="guide.html">Read the User Guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What's on this site</h2>
+      <p>All public information required for app store submission and user support. Each page can be submitted directly as a store review URL.</p>
+    </div>
+    <div class="card-grid">
+      <a class="card" href="about.html">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span>
+        <h3>About</h3>
+        <p>App purpose, supported platforms, key features, privacy label and technical support contacts.</p>
+        <span class="more">About →</span>
+      </a>
+      <a class="card" href="guide.html">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M8 7h8m-8 4h8"/></svg></span>
+        <h3>User Guide</h3>
+        <p>From permissions and scan filters to characteristic setup, quick commands and troubleshooting.</p>
+        <span class="more">User Guide →</span>
+      </a>
+      <a class="card" href="privacy.html">
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <h3>Privacy Policy</h3>
+        <p>A clear statement that the app collects and uploads no personal data, and how Bluetooth permissions are used.</p>
+        <span class="more">Privacy Policy →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Key features</h2>
+      <p>Built for day-to-day debugging of BLE passthrough modules (NRF52, ESP32, HM-10, JDY and similar).</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature"><b>Discovery & filtering</b><span>Name keywords, RSSI threshold, hide unnamed devices; filters apply instantly and RSSI is smoothed.</span></div>
+      <div class="feature"><b>Auto-detected UART characteristics</b><span>Prefers Nordic UART (6E400002/3), with fallbacks for FFE1 / FFE9 / FFE4 and custom UUIDs.</span></div>
+      <div class="feature"><b>Manual TX / RX selection</b><span>Choose write and notify characteristics manually when a device uses custom UUIDs.</span></div>
+      <div class="feature"><b>Text & HEX transfer</b><span>UTF-8 text with optional \r\n, or HEX with spaces, commas and 0x prefixes plus a live byte preview.</span></div>
+      <div class="feature"><b>Quick-command buttons</b><span>Add, long-press to edit / reorder / delete; saved locally with a one-tap restore to defaults.</span></div>
+      <div class="feature"><b>TX/RX log</b><span>Timestamped records with text/HEX view, copy and clear; up to 500 entries held in memory only.</span></div>
+      <div class="feature"><b>Automatic chunking</b><span>Writes split at MTU-3 (20 bytes by default; MTU 512 requested on Android) with no manual splitting.</span></div>
+      <div class="feature"><b>Reconnect handling</b><span>On unexpected link loss, reconnect while keeping the log and characteristic selection, or rescan.</span></div>
+      <div class="feature"><b>Local-first</b><span>No network permission, no account, no analytics; all settings stay on the device.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Quick start</h2>
+      <p>Four steps to your first data exchange. See the <a href="guide.html">User Guide</a> for full details and troubleshooting.</p>
+    </div>
+    <ol class="steps" style="max-width:780px">
+      <li><b>Enable Bluetooth and grant permission</b>On Android 12+ allow Nearby Devices; on Android 11 and below BLE scanning also requires the system location permission; on iOS allow Bluetooth when prompted.</li>
+      <li><b>Scan and connect</b>A 15-second scan starts automatically. Narrow results with name keywords and signal strength, then tap a device to connect.</li>
+      <li><b>Verify the UART characteristics</b>The status bar shows the write/notify characteristics and MTU. For custom UUIDs, tap the tune icon and select TX / RX manually.</li>
+      <li><b>Send data and watch the log</b>Tap a quick-command button or use free-form input; the log shows TX and RX in text or HEX view.</li>
+    </ol>
+    <div class="callout tip" style="max-width:780px"><b>Privacy note:</b> The app has no internet permission and never sends scan results, commands or logs to any server. See the <a href="privacy.html">Privacy Policy</a>.</div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>&copy; <span data-year>2026</span> BLE Serial Debugger</span>
+    <span class="spacer"></span>
+    <span class="footer-links">
+      <a href="about.html">About</a>
+      <a href="guide.html">User Guide</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="../index.html">中文</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>
