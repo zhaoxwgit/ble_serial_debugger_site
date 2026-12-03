@@ -32,15 +32,17 @@
 
 ## 商店提交用的 URL 清单
 
-在 GitHub Pages 发布后（`https://<OWNER>.github.io/<REPO>/`），可提交：
+站点已上线：**https://zhaoxwgit.github.io/ble_serial_debugger_site/**
 
 | 用途 | 中文 | English |
 | --- | --- | --- |
-| 隐私政策 URL（必填） | `.../privacy.html` | `.../en/privacy.html` |
+| 隐私政策 URL（必填） | `https://zhaoxwgit.github.io/ble_serial_debugger_site/privacy.html` | `.../en/privacy.html` |
 | 支持 / 关于 URL | `.../about.html` | `.../en/about.html` |
 | 使用说明 | `.../guide.html` | `.../en/guide.html` |
 | 留言 / 联系 | `.../message.html` | `.../en/message.html` |
 | 首页 | `.../index.html` | `.../en/index.html` |
+
+> 仓库名不是 `<owner>.github.io` 时会带子路径，提交商店时**必须带 `/ble_serial_debugger_site/`**，否则 404。
 
 App Store「App Privacy」与 Google Play「Data safety」均可申报为 **「不收集数据 / Data Not Collected」**，依据见 `privacy.html` 第 2、5 节（网站留言表单另行说明于第 12 节，与 App 无关）。
 
@@ -56,31 +58,33 @@ bash scripts/preview.sh          # 默认 8000，换端口用 PORT=5500 bash scr
 
 脚本就是 `python -m http.server 8000`。注意 `http://localhost` 可以正常提交，`file://` 一定不行。
 
-## 一键发布
+## 部署状态
 
-需要一个带 `repo` 权限的 GitHub Personal Access Token（PAT）。Token 只用于本次 API 调用与推送，**不会写入任何文件，也不会保存进 `.git/config`**。
+**已完成。** 仓库 `zhaoxwgit/ble_serial_debugger_site`（public）已推送 `main`，Pages 源为 `main` 分支根目录，站点正常访问。
+
+后续更新只需 `git push`，GitHub Pages 会自动重建（通常 30–60 秒）。
+
+若要重建仓库或换账号，仍可用脚本（需带 `repo` 权限的 PAT，只用于本次 API 调用与推送，不写入任何文件）：
 
 ```bash
 GITHUB_OWNER=<你的用户名> GITHUB_REPO=ble_serial_debugger_site \
   GITHUB_TOKEN=<PAT> bash scripts/publish.sh
 ```
 
-脚本会依次：校验 Token → 创建公开仓库（已存在则跳过）→ 设置干净的 `origin` 远端 → 推送 `main` → 开启 GitHub Pages（源为 `main` 分支根目录）→ 打印可直接提交的 URL。
-
-也可以手动操作：在 GitHub 新建空公开仓库 → `Settings → Pages → Source: Deploy from a branch / main / (root)`。
-
 ## 留言表单（FormSubmit）
 
 `message.html` / `en/message.html` 通过免费服务 [FormSubmit](https://formsubmit.co) 把留言转发到 `zhaoxwxl@sina.cn`，不需要服务器、数据库或注册账号。
 
-**上线前必须激活一次**：FormSubmit 要求收件邮箱确认。2026-12-03 的连通性测试已经触发过激活邮件（可能不止一封），请到 `zhaoxwxl@sina.cn` 收件箱**和垃圾邮件目录**找 `Activate Form` 链接，点一次即可。**未激活期间提交的留言不会转发**，页面会提示「留言通道正在配置中」。
+**表单端点已改为别名，HTML 里不再出现收件邮箱**：`https://formsubmit.co/f30e29eb06a5212303ebb5ad218e3105`，`action` 与 `data-ajax` 两处均已替换，可少被爬虫直接抓取收件地址。
+
+**还差最后一步：点激活。** FormSubmit 要求收件邮箱确认一次。2026-12-03 的连通性测试已触发多封激活邮件，请在 `zhaoxwxl@sina.cn` 收件箱**和垃圾邮件目录**里点 `Activate Form`。**未激活期间留言不会转发**，页面会显示「留言通道正在配置中」。
 
 激活后请自己提交一条测试留言，确认能收到转发邮件。激活成功时页面显示成功卡片，`data-setup` 那句只在未激活时才出现，正常后无需改动。
 
 维护要点：
 
-- **改收件人**：替换两个页面里的 `formsubmit.co/zhaoxwxl@sina.cn`、`formsubmit.co/ajax/zhaoxwxl@sina.cn`，以及 `assets/app.js` 中的 `MAIL_TO` 常量。
-- **建议激活后改用随机别名**：激活邮件会提供一个 `formsubmit.co/<hash>` 形式的地址，用它替换明文邮箱可避免被爬虫抓取。替换时 `action`、`data-ajax`、`MAIL_TO` 三处要同步。
+- **改收件人**：别名与邮箱的映射由 FormSubmit 侧维护，换邮箱要重新填明文邮箱并重新激活一次（`action`、`data-ajax` 两处）；`assets/app.js` 的 `MAIL_TO` 是给人用的 `mailto:` 兜底，必须保持**真实邮箱**，不能填别名。
+- **别名只挡表单端点**：`改用邮件发送` 和关于页的联系方式仍需真实地址，所以邮箱在页面上依然可见，这是功能需要，不是遗漏。
 - **防垃圾**：已关闭自带验证码（`_captcha=false`），改用隐藏蜜罐字段 `_honey`。若垃圾留言变多，把 `_captcha` 改回 `true`。
 - **渐进增强**：有 JS 时用 `fetch` 请求 `/ajax/` 端点，页内显示成功卡片；无 JS 时表单原生 POST，由 FormSubmit 显示默认确认页。
 - **失败兜底不丢内容**：`改用邮件发送` 按钮会随输入实时生成 `mailto:`，把称呼、邮箱、类型、正文一起带进邮件草稿，失败后点一下即可续写。请求超时设为 20 秒，网络被拦截时不会一直卡在「发送中」。
