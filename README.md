@@ -77,13 +77,13 @@ GITHUB_OWNER=<你的用户名> GITHUB_REPO=ble_serial_debugger_site \
 
 **为什么从 FormSubmit 换过来**：FormSubmit 要求点邮件里的「Activate Form」按钮才算激活，而新浪邮箱把那颗按钮的 `<a href>` 整个剥掉了（源码里只剩 `<>ACTIVATE FORM</a>`），链接无从还原，激活永远完不成。
 
-**Access Key 是唯一需要配置的东西**，占位符 `WEB3FORMS_ACCESS_KEY` 目前就在两个页面里等着替换：
+**Access Key 已配置**：两个页面的 `name="access_key"` 均为 `5b0c40ad-992b-4c37-b942-0e4ddcf26896`（与 `zhaoxwxl@sina.cn` 绑定）。若需更换收件邮箱，按下面步骤重新取一个 UUID 替换两处即可，**不需要点任何链接**：
 
-1. 打开 https://web3forms.com ，邮箱填 `zhaoxwxl@sina.cn` 提交；
+1. 打开 https://web3forms.com ，邮箱填目标地址并提交；
 2. Access Key 会以**纯文本 UUID**（形如 `a1b2c3d4-1111-2222-3333-444455556666`）发到邮箱——纯文本不会被邮件网关剥离，这正是选它的原因；
-3. 替换 `message.html` 与 `en/message.html` 里 `name="access_key"` 的 `value`。
+3. 替换 `message.html` 与 `en/message.html` 中 `name="access_key"` 的 `value`。
 
-替换前表单必定失败，页面会提示「留言通道尚未配置完成」，这是预期行为。
+key 无效或未填写时，页面会提示「留言通道尚未配置完成」。
 
 维护要点：
 
