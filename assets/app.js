@@ -163,28 +163,40 @@
         submitBtn.textContent = submitBtn.dataset.sending || '发送中…';
       }
 
-      // FormSubmit can take a few seconds, and on a blocked network the request
-      // may never settle — without a timeout the button stays on "sending".
+      // Web3Forms expects a JSON body; FormData cannot be posted as-is.
+      var payload = {};
+      new FormData(form).forEach(function (value, key) { payload[key] = value; });
+
+      // The request can take a few seconds, and on a blocked network it may never
+      // settle — without a timeout the button stays on "sending" forever.
       var controller = typeof AbortController === 'function' ? new AbortController() : null;
       var timer = setTimeout(function () { if (controller) controller.abort(); }, 20000);
       var clearTimer = function () { clearTimeout(timer); };
 
+      // Web3Forms answers 400 with a JSON body for setup problems, so the body
+      // has to be read even when the status is not ok.
       fetch(form.dataset.ajax, {
         method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(form),
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
         signal: controller ? controller.signal : undefined
       }).then(function (res) {
         clearTimer();
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      }).then(function (json) {
-        if (json && String(json.success) === 'false') {
-          // FormSubmit answers 200 with success:false for a form that has not
-          // been activated yet, so surface that separately from a network error.
-          var message = String(json.message || '');
-          throw new Error(/activat/i.test(message) ? 'activation' : 'rejected');
-        }
+        var ok = res.ok;
+        var status = res.status;
+        return res.text().then(function (text) {
+          var data = null;
+          try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+          if (!data) throw new Error('HTTP ' + status);
+          var failed = !ok || data.success === false || String(data.success) === 'false';
+          if (failed) {
+            // A bad or missing access key means the site owner has not finished
+            // setting the form up; do not confuse that with a network failure.
+            var setup = /access_key|access key|form_id/i.test(String(data.message || ''));
+            throw new Error(setup ? 'setup' : 'rejected');
+          }
+        });
+      }).then(function () {
         if (sentCard) {
           form.hidden = true;
           sentCard.hidden = false;
@@ -198,7 +210,7 @@
         var text;
         if (location.protocol === 'file:') {
           text = formStatus.dataset.local;
-        } else if (kind === 'activation') {
+        } else if (kind === 'setup') {
           text = formStatus.dataset.setup;
         }
         formStatus.className = 'form-status err';

@@ -39,12 +39,13 @@
 <div class="wrap form-layout">
   <div>
     <form class="msg-form" id="message-form"
-          action="https://formsubmit.co/f30e29eb06a5212303ebb5ad218e3105" method="POST"
-          data-ajax="https://formsubmit.co/ajax/f30e29eb06a5212303ebb5ad218e3105">
-      <input type="hidden" name="_subject" value="[LF Bleer] Website message">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          action="https://api.web3forms.com/submit" method="POST"
+          data-ajax="https://api.web3forms.com/submit">
+      <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="[LF Bleer] 网站留言（中文站）">
+      <input type="hidden" name="from_name" value="LF Bleer 网站">
+      <!-- Web3Forms honeypot: bots tick it, humans never see it -->
+      <input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <div class="field">
         <label for="name">称呼 <span class="opt">（可选）</span></label>
@@ -86,7 +87,7 @@
 
       <p class="form-status" id="form-status" role="status" aria-live="polite"
          data-fail="发送失败，请稍后重试，或直接发邮件至 "
-         data-setup="留言通道正在配置中，请稍后重试，或直接发邮件至 "
+         data-setup="留言通道尚未配置完成，请稍后重试，或直接发邮件至 "
          data-local="本页需通过网站地址打开才能提交，请改用邮件发送至 "></p>
     </form>
 
@@ -101,7 +102,7 @@
   <aside class="msg-aside">
     <div class="aside-card">
       <h3>我们会怎么处理</h3>
-      <p>留言通过第三方表单服务 FormSubmit 转发到开发者邮箱，仅用于回复问题和改进产品。</p>
+      <p>留言通过第三方表单服务 Web3Forms 转发到开发者邮箱，仅用于回复问题和改进产品。</p>
       <p>不公开、不出售、不用于营销；问题处理完毕后删除，最长保留不超过 24 个月。</p>
       <p>请勿在留言中填写密码、密钥等敏感信息。</p>
     </div>

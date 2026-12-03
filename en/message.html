@@ -39,12 +39,13 @@
 <div class="wrap form-layout">
   <div>
     <form class="msg-form" id="message-form"
-          action="https://formsubmit.co/f30e29eb06a5212303ebb5ad218e3105" method="POST"
-          data-ajax="https://formsubmit.co/ajax/f30e29eb06a5212303ebb5ad218e3105">
-      <input type="hidden" name="_subject" value="[LF Bleer] Website message">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          action="https://api.web3forms.com/submit" method="POST"
+          data-ajax="https://api.web3forms.com/submit">
+      <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="[LF Bleer] Website message (EN)">
+      <input type="hidden" name="from_name" value="LF Bleer Website">
+      <!-- Web3Forms honeypot: bots tick it, humans never see it -->
+      <input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <div class="field">
         <label for="name">Name <span class="opt">(optional)</span></label>
@@ -101,7 +102,7 @@
   <aside class="msg-aside">
     <div class="aside-card">
       <h3>How we handle it</h3>
-      <p>Messages are forwarded to the developer's inbox by FormSubmit, a third-party form service, and are used only to answer you and improve the app.</p>
+      <p>Messages are forwarded to the developer's inbox by Web3Forms, a third-party form service, and are used only to answer you and improve the app.</p>
       <p>They are never published, sold or used for marketing, and are deleted once resolved — kept no longer than 24 months.</p>
       <p>Please do not include passwords, keys or other sensitive information.</p>
     </div>
