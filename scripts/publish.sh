@@ -34,7 +34,7 @@ if [ "$code" != "200" ]; then
 fi
 
 echo "==> Creating public repository ${OWNER}/${REPO} (if needed)"
-payload=$(printf '{"name":"%s","description":"Official site for BLE Serial Debugger: about, user guide and privacy policy (GitHub Pages)","homepage":"%s","private":false,"has_issues":true,"has_projects":false,"has_wiki":false}' "$REPO" "$PAGES_URL")
+payload=$(printf '{"name":"%s","description":"Official site for LF Bleer: about, user guide and privacy policy (GitHub Pages)","homepage":"%s","private":false,"has_issues":true,"has_projects":false,"has_wiki":false}' "$REPO" "$PAGES_URL")
 code=$(curl -sS -o "$TMP" -w '%{http_code}' -X POST "${AUTH[@]}" \
   -H "Content-Type: application/json" "$API/user/repos" -d "$payload")
 case "$code" in

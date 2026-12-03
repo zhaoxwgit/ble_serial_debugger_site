@@ -1,6 +1,6 @@
-# BLE Serial Debugger — 上架支持站点
+# LF Bleer — 上架支持站点
 
-为 Flutter 应用 `ble_serial_debugger`（BLE 串口调试助手）提供上架所需的公开网页：**关于 / 使用说明 / 隐私政策**，中英双语，纯静态 HTML，托管在 GitHub Pages。
+为 Flutter 应用 `ble_serial_debugger`（LF Bleer）提供上架所需的公开网页：**关于 / 使用说明 / 隐私政策**，中英双语，纯静态 HTML，托管在 GitHub Pages。
 
 本仓库是**独立的网站仓库**，只包含静态站点，不包含 Flutter 源码。原工程的私有 GitLab 远端（`ylw.zhaoxw.cn`）不受影响。
 
@@ -80,7 +80,7 @@ GITHUB_OWNER=<你的用户名> GITHUB_REPO=ble_serial_debugger_site \
 1. **联系邮箱**：站点内所有 `zhaoxwxl@sina.cn`（中文 / 英文共 8 处），来自本地 git 配置，请确认是否为对外支持邮箱。
 2. **开发者 / 发布者名称**：站点未写具体主体，请与应用商店开发者账号保持一致；如需可在 `about.html` / `en/about.html` 的「应用信息」中补充。
 3. **生效日期与版本**：两版隐私政策顶部均为 `2026-12-03`，应用版本 `1.0.0`；版本升级后同步更新。
-4. **应用标识（原工程）**：`android/app/build.gradle.kts` 中 `applicationId` 仍为 `com.example.ble_serial_debugger`，`AndroidManifest` 中 `android:label` 仍为 `ble_serial_debugger`。**上架前必须替换为自己的包名与应用名**，否则应用商店可能拒绝或出现重名冲突。iOS 的 `CFBundleDisplayName` 已是 `Ble Serial Debugger`。
+4. **应用标识（原工程）**：`android/app/build.gradle.kts` 中 `applicationId` 仍为 `com.example.ble_serial_debugger`，**上架前必须替换为自己的包名**，否则应用商店可能拒绝或出现重名冲突。应用显示名已统一为 `LF Bleer`：Android `android:label`、iOS `CFBundleDisplayName`、`MaterialApp.title` 均已修改。
 5. **双语一致性**：修改任一语言的内容时，请同步更新另一语言版本。
 
 ## 维护
