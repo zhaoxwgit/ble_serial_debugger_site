@@ -24,6 +24,7 @@
 │   ├── app.js          导航高亮 / 目录滚动 / 复制链接 / 留言提交
 │   └── favicon.svg
 ├── scripts/
+│   ├── preview.sh      本地预览（表单必须在 http:// 下才能提交）
 │   └── publish.sh      一键创建 GitHub 仓库 + 推送 + 开启 Pages
 ├── .nojekyll           跳过 Jekyll，直接发布静态文件
 └── .gitignore
@@ -45,13 +46,15 @@ App Store「App Privacy」与 Google Play「Data safety」均可申报为 **「�
 
 ## 本地预览
 
-任意静态服务器即可，直接双击 HTML 也能看（相对路径均为站内链接）：
+**必须用本地服务器打开，不要双击 HTML。** 页面本身双击也能看，但留言表单会失败：FormSubmit 明确拒绝 `file://` 来源，返回「Make sure you open this page through a web server」。
 
 ```bash
 cd E:/flutter_app/ble_serial_debugger_site
-python -m http.server 8000
-# 打开 http://localhost:8000/
+bash scripts/preview.sh          # 默认 8000，换端口用 PORT=5500 bash scripts/preview.sh
+# 打开 http://localhost:8000/message.html
 ```
+
+脚本就是 `python -m http.server 8000`。注意 `http://localhost` 可以正常提交，`file://` 一定不行。
 
 ## 一键发布
 
@@ -70,14 +73,18 @@ GITHUB_OWNER=<你的用户名> GITHUB_REPO=ble_serial_debugger_site \
 
 `message.html` / `en/message.html` 通过免费服务 [FormSubmit](https://formsubmit.co) 把留言转发到 `zhaoxwxl@sina.cn`，不需要服务器、数据库或注册账号。
 
-**上线前必须激活一次**：FormSubmit 首次收到提交时会向收件邮箱发一封激活邮件，点击其中的链接后表单才开始转发。建议部署完成后自己在网站上提交一条测试留言，再到邮箱点激活，并确认能收到转发邮件——**未激活期间的留言不会转发**。
+**上线前必须激活一次**：FormSubmit 要求收件邮箱确认。2026-12-03 的连通性测试已经触发过激活邮件（可能不止一封），请到 `zhaoxwxl@sina.cn` 收件箱**和垃圾邮件目录**找 `Activate Form` 链接，点一次即可。**未激活期间提交的留言不会转发**，页面会提示「留言通道正在配置中」。
+
+激活后请自己提交一条测试留言，确认能收到转发邮件。激活成功时页面显示成功卡片，`data-setup` 那句只在未激活时才出现，正常后无需改动。
 
 维护要点：
 
-- **改收件人**：替换两个页面里的 `formsubmit.co/zhaoxwxl@sina.cn`、`formsubmit.co/ajax/zhaoxwxl@sina.cn`，以及 `assets/app.js` 中失败兜底的 `mailto:` 邮箱。
-- **建议激活后改用随机别名**：激活邮件会提供一个 `formsubmit.co/<hash>` 形式的地址，用它替换明文邮箱可避免被爬虫抓取。替换时 `action`、`data-ajax`、JS 兜底三处要同步。
+- **改收件人**：替换两个页面里的 `formsubmit.co/zhaoxwxl@sina.cn`、`formsubmit.co/ajax/zhaoxwxl@sina.cn`，以及 `assets/app.js` 中的 `MAIL_TO` 常量。
+- **建议激活后改用随机别名**：激活邮件会提供一个 `formsubmit.co/<hash>` 形式的地址，用它替换明文邮箱可避免被爬虫抓取。替换时 `action`、`data-ajax`、`MAIL_TO` 三处要同步。
 - **防垃圾**：已关闭自带验证码（`_captcha=false`），改用隐藏蜜罐字段 `_honey`。若垃圾留言变多，把 `_captcha` 改回 `true`。
-- **渐进增强**：有 JS 时用 `fetch` 请求 `/ajax/` 端点，页内显示成功卡片，失败提示改用邮件；无 JS 时表单原生 POST，由 FormSubmit 显示默认确认页。
+- **渐进增强**：有 JS 时用 `fetch` 请求 `/ajax/` 端点，页内显示成功卡片；无 JS 时表单原生 POST，由 FormSubmit 显示默认确认页。
+- **失败兜底不丢内容**：`改用邮件发送` 按钮会随输入实时生成 `mailto:`，把称呼、邮箱、类型、正文一起带进邮件草稿，失败后点一下即可续写。请求超时设为 20 秒，网络被拦截时不会一直卡在「发送中」。
+- **错误区分**：`file://` 打开 → 提示需通过网站地址打开；未激活 → 提示通道配置中；其余 → 通用失败提示。文案分别在 `data-local` / `data-setup` / `data-fail`。
 - **数据说明**：表单收集称呼（可选）、邮箱（可选）、类型、内容与提交时间，处理方式见 `privacy.html` 第 12 节，提交前需勾选同意。
 
 ## 内容依据（务必与实际版本保持一致）

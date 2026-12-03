@@ -81,11 +81,13 @@
 
       <div class="form-actions">
         <button type="submit" class="btn btn-primary" data-sending="发送中…">发送留言</button>
-        <a class="btn btn-ghost" href="mailto:zhaoxwxl@sina.cn">改用邮件发送</a>
+        <a class="btn btn-ghost" id="mailto-btn" href="mailto:zhaoxwxl@sina.cn">改用邮件发送</a>
       </div>
 
       <p class="form-status" id="form-status" role="status" aria-live="polite"
-         data-fail="发送失败，请稍后重试，或直接发邮件至 "></p>
+         data-fail="发送失败，请稍后重试，或直接发邮件至 "
+         data-setup="留言通道正在配置中，请稍后重试，或直接发邮件至 "
+         data-local="本页需通过网站地址打开才能提交，请改用邮件发送至 "></p>
     </form>
 
     <div class="success-card" id="message-sent" hidden>

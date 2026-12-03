@@ -94,6 +94,38 @@
     var counter = document.getElementById('counter');
     var sentCard = document.getElementById('message-sent');
     var againBtn = document.getElementById('message-again');
+    var mailtoBtn = document.getElementById('mailto-btn');
+    var nameField = document.getElementById('name');
+    var emailField = document.getElementById('email');
+    var topicField = document.getElementById('topic');
+    var MAIL_TO = 'mailto:zhaoxwxl@sina.cn';
+    var isZh = (document.documentElement.lang || '').toLowerCase().indexOf('zh') === 0;
+
+    // The "send by email" option must keep whatever the visitor already typed,
+    // otherwise a failed submit silently throws their message away.
+    var buildMailto = function () {
+      var topic = topicField ? topicField.value : '';
+      var content = contentField ? contentField.value.trim() : '';
+      var lines = [];
+      if (nameField && nameField.value.trim()) {
+        lines.push((isZh ? '称呼：' : 'Name: ') + nameField.value.trim());
+      }
+      if (emailField && emailField.value.trim()) {
+        lines.push((isZh ? '邮箱：' : 'Email: ') + emailField.value.trim());
+      }
+      if (topic) lines.push((isZh ? '类型：' : 'Topic: ') + topic);
+      if (content) lines.push('', content);
+      var subject = '[LF Bleer] ' + (topic || (isZh ? '网站留言' : 'Website message'));
+      return MAIL_TO + '?subject=' + encodeURIComponent(subject) +
+        (lines.length ? '&body=' + encodeURIComponent(lines.join('\n')) : '');
+    };
+
+    var syncMailto = function () {
+      if (mailtoBtn) mailtoBtn.href = buildMailto();
+    };
+    syncMailto();
+    form.addEventListener('input', syncMailto);
+    form.addEventListener('change', syncMailto);
 
     if (contentField && counter) {
       var updateCount = function () {
@@ -131,31 +163,55 @@
         submitBtn.textContent = submitBtn.dataset.sending || '发送中…';
       }
 
+      // FormSubmit can take a few seconds, and on a blocked network the request
+      // may never settle — without a timeout the button stays on "sending".
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, 20000);
+      var clearTimer = function () { clearTimeout(timer); };
+
       fetch(form.dataset.ajax, {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
-        body: new FormData(form)
+        body: new FormData(form),
+        signal: controller ? controller.signal : undefined
       }).then(function (res) {
+        clearTimer();
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
       }).then(function (json) {
         if (json && String(json.success) === 'false') {
-          throw new Error(json.message || 'rejected');
+          // FormSubmit answers 200 with success:false for a form that has not
+          // been activated yet, so surface that separately from a network error.
+          var message = String(json.message || '');
+          throw new Error(/activat/i.test(message) ? 'activation' : 'rejected');
         }
         if (sentCard) {
           form.hidden = true;
           sentCard.hidden = false;
           sentCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
-      }).catch(function () {
+      }).catch(function (err) {
+        clearTimer();
         restoreButton();
         if (!formStatus) return;
+        var kind = err && err.message;
+        var text;
+        if (location.protocol === 'file:') {
+          text = formStatus.dataset.local;
+        } else if (kind === 'activation') {
+          text = formStatus.dataset.setup;
+        }
         formStatus.className = 'form-status err';
-        formStatus.textContent = formStatus.dataset.fail || '发送失败，请稍后重试，或直接发邮件至 ';
+        formStatus.textContent = text || formStatus.dataset.fail || '发送失败，请稍后重试，或直接发邮件至 ';
         var link = document.createElement('a');
-        link.href = 'mailto:zhaoxwxl@sina.cn';
+        link.href = buildMailto();
         link.textContent = 'zhaoxwxl@sina.cn';
         formStatus.appendChild(link);
+        if (contentField && !text) {
+          formStatus.appendChild(document.createTextNode(
+            isZh ? '。已保留你填写的内容，邮件中会自动带上。' : '. Your text is kept and will be included in the email.'
+          ));
+        }
       });
     });
 

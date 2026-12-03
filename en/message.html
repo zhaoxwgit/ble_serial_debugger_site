@@ -81,11 +81,13 @@
 
       <div class="form-actions">
         <button type="submit" class="btn btn-primary" data-sending="Sending…">Send message</button>
-        <a class="btn btn-ghost" href="mailto:zhaoxwxl@sina.cn">Send by email instead</a>
+        <a class="btn btn-ghost" id="mailto-btn" href="mailto:zhaoxwxl@sina.cn">Send by email instead</a>
       </div>
 
       <p class="form-status" id="form-status" role="status" aria-live="polite"
-         data-fail="Failed to send. Please try again later, or email "></p>
+         data-fail="Failed to send. Please try again later, or email "
+         data-setup="The message channel is still being set up. Please try again later, or email "
+         data-local="Open this page from the website to submit — a locally opened file cannot send. Or email "></p>
     </form>
 
     <div class="success-card" id="message-sent" hidden>
