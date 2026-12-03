@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — LF Bleer</title>
+<meta name="description" content="Send feedback, bug reports or device compatibility notes to the LF Bleer developer. Messages go straight to the developer's inbox.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7.5 17.5 16.5 12 21V3l5.5 4.5L6.5 16.5"/></svg></span>
+      <span>LF Bleer<span class="brand-sub">BLE UART Debugger</span></span>
+    </a>
+    <button class="menu-btn" type="button">&#9776;</button>
+    <nav class="nav">
+      <a data-page="index.html" href="index.html">Home</a>
+      <a data-page="about.html" href="about.html">About</a>
+      <a data-page="guide.html" href="guide.html">User Guide</a>
+      <a data-page="privacy.html" href="privacy.html">Privacy Policy</a>
+      <a data-page="message.html" href="message.html">Contact</a>
+    </nav>
+    <span class="lang-switch"><a href="../message.html">中文</a><a class="active" href="message.html">EN</a></span>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>Contact &amp; Feedback</h1>
+    <p class="meta">Usually answered within 1–2 business days · <a href="../message.html">中文版本</a></p>
+    <p class="lead">Found a bug, hit a device compatibility issue, or want a feature added? Leave a message here. It goes straight to the developer's inbox and is never published.</p>
+  </div>
+</div>
+
+<div class="wrap form-layout">
+  <div>
+    <form class="msg-form" id="message-form"
+          action="https://formsubmit.co/zhaoxwxl@sina.cn" method="POST"
+          data-ajax="https://formsubmit.co/ajax/zhaoxwxl@sina.cn">
+      <input type="hidden" name="_subject" value="[LF Bleer] Website message">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="field">
+        <label for="name">Name <span class="opt">(optional)</span></label>
+        <input id="name" name="Name" type="text" maxlength="60" placeholder="What should we call you?" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="email">Email <span class="opt">(optional — needed if you want a reply)</span></label>
+        <input id="email" name="email" type="email" maxlength="120" placeholder="you@example.com" autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="topic">Topic</label>
+        <select id="topic" name="Topic">
+          <option>Usage question</option>
+          <option>Feature request</option>
+          <option>Compatibility report</option>
+          <option>Privacy question</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message-content">Message <span class="req">*</span></label>
+        <textarea id="message-content" name="Message" rows="7" maxlength="2000" required
+          placeholder="Device model, OS version, what happened, and how to reproduce it. For example: ESP32 passthrough module, Android 14, connects but no data is received…"></textarea>
+        <p class="hint"><span id="counter">0</span>/2000</p>
+      </div>
+
+      <div class="check">
+        <input type="checkbox" id="consent" required>
+        <span><label for="consent">I have read and agree to the</label> <a href="privacy.html#webform">website message section of the Privacy Policy</a> and consent to my message being handled as described there.</span>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" data-sending="Sending…">Send message</button>
+        <a class="btn btn-ghost" href="mailto:zhaoxwxl@sina.cn">Send by email instead</a>
+      </div>
+
+      <p class="form-status" id="form-status" role="status" aria-live="polite"
+         data-fail="Failed to send. Please try again later, or email "></p>
+    </form>
+
+    <div class="success-card" id="message-sent" hidden>
+      <span class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>
+      <h2>Message sent</h2>
+      <p>Thanks for the feedback. If you left an email address we will get back to you as soon as we can — without one, we have no way to reach you.</p>
+      <button type="button" class="btn btn-ghost" id="message-again">Write another</button>
+    </div>
+  </div>
+
+  <aside class="msg-aside">
+    <div class="aside-card">
+      <h3>How we handle it</h3>
+      <p>Messages are forwarded to the developer's inbox by FormSubmit, a third-party form service, and are used only to answer you and improve the app.</p>
+      <p>They are never published, sold or used for marketing, and are deleted once resolved — kept no longer than 24 months.</p>
+      <p>Please do not include passwords, keys or other sensitive information.</p>
+    </div>
+    <div class="aside-card">
+      <h3>Other ways to reach us</h3>
+      <p>Email: <a href="mailto:zhaoxwxl@sina.cn">zhaoxwxl@sina.cn</a></p>
+      <p><a href="about.html">About the app</a> · <a href="privacy.html">Privacy Policy</a></p>
+    </div>
+    <div class="aside-card">
+      <h3>Check the guide first</h3>
+      <p>Many connection, transfer and garbled-text issues are already answered in the troubleshooting section.</p>
+      <p><a href="guide.html#faq">Read the troubleshooting →</a></p>
+    </div>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>&copy; <span data-year>2026</span> LF Bleer</span>
+    <span class="spacer"></span>
+    <span class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="guide.html">User Guide</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="message.html">Contact</a>
+      <a href="../message.html">中文</a>
+    </span>
+  </div>
+</footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

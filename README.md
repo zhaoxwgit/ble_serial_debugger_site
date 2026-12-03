@@ -1,6 +1,6 @@
 # LF Bleer — 上架支持站点
 
-为 Flutter 应用 `ble_serial_debugger`（LF Bleer）提供上架所需的公开网页：**关于 / 使用说明 / 隐私政策**，中英双语，纯静态 HTML，托管在 GitHub Pages。
+为 Flutter 应用 `ble_serial_debugger`（LF Bleer）提供上架所需的公开网页：**关于 / 使用说明 / 隐私政策 / 留言反馈**，中英双语，纯静态 HTML，托管在 GitHub Pages。
 
 本仓库是**独立的网站仓库**，只包含静态站点，不包含 Flutter 源码。原工程的私有 GitLab 远端（`ylw.zhaoxw.cn`）不受影响。
 
@@ -8,18 +8,20 @@
 
 ```
 .
-├── index.html          首页（应用概览 + 三个入口）
+├── index.html          首页（应用概览 + 四个入口）
 ├── about.html          关于应用 / Support URL
 ├── guide.html          使用说明
-├── privacy.html        隐私政策（商店必填）
+├── privacy.html        隐私政策（商店必填，含网站留言说明）
+├── message.html        留言反馈（表单 → 开发者邮箱）
 ├── en/
 │   ├── index.html      Home
 │   ├── about.html      About
 │   ├── guide.html      User Guide
-│   └── privacy.html    Privacy Policy (English)
+│   ├── privacy.html    Privacy Policy (English)
+│   └── message.html    Contact (English)
 ├── assets/
-│   ├── style.css       共享样式（含深色模式与响应式）
-│   ├── app.js          导航高亮 / 目录滚动 / 复制链接
+│   ├── style.css       共享样式（表单、深色模式、响应式）
+│   ├── app.js          导航高亮 / 目录滚动 / 复制链接 / 留言提交
 │   └── favicon.svg
 ├── scripts/
 │   └── publish.sh      一键创建 GitHub 仓库 + 推送 + 开启 Pages
@@ -36,9 +38,10 @@
 | 隐私政策 URL（必填） | `.../privacy.html` | `.../en/privacy.html` |
 | 支持 / 关于 URL | `.../about.html` | `.../en/about.html` |
 | 使用说明 | `.../guide.html` | `.../en/guide.html` |
+| 留言 / 联系 | `.../message.html` | `.../en/message.html` |
 | 首页 | `.../index.html` | `.../en/index.html` |
 
-App Store「App Privacy」与 Google Play「Data safety」均可申报为 **「不收集数据 / Data Not Collected」**，依据见 `privacy.html` 第 2、5 节。
+App Store「App Privacy」与 Google Play「Data safety」均可申报为 **「不收集数据 / Data Not Collected」**，依据见 `privacy.html` 第 2、5 节（网站留言表单另行说明于第 12 节，与 App 无关）。
 
 ## 本地预览
 
@@ -63,6 +66,20 @@ GITHUB_OWNER=<你的用户名> GITHUB_REPO=ble_serial_debugger_site \
 
 也可以手动操作：在 GitHub 新建空公开仓库 → `Settings → Pages → Source: Deploy from a branch / main / (root)`。
 
+## 留言表单（FormSubmit）
+
+`message.html` / `en/message.html` 通过免费服务 [FormSubmit](https://formsubmit.co) 把留言转发到 `zhaoxwxl@sina.cn`，不需要服务器、数据库或注册账号。
+
+**上线前必须激活一次**：FormSubmit 首次收到提交时会向收件邮箱发一封激活邮件，点击其中的链接后表单才开始转发。建议部署完成后自己在网站上提交一条测试留言，再到邮箱点激活，并确认能收到转发邮件——**未激活期间的留言不会转发**。
+
+维护要点：
+
+- **改收件人**：替换两个页面里的 `formsubmit.co/zhaoxwxl@sina.cn`、`formsubmit.co/ajax/zhaoxwxl@sina.cn`，以及 `assets/app.js` 中失败兜底的 `mailto:` 邮箱。
+- **建议激活后改用随机别名**：激活邮件会提供一个 `formsubmit.co/<hash>` 形式的地址，用它替换明文邮箱可避免被爬虫抓取。替换时 `action`、`data-ajax`、JS 兜底三处要同步。
+- **防垃圾**：已关闭自带验证码（`_captcha=false`），改用隐藏蜜罐字段 `_honey`。若垃圾留言变多，把 `_captcha` 改回 `true`。
+- **渐进增强**：有 JS 时用 `fetch` 请求 `/ajax/` 端点，页内显示成功卡片，失败提示改用邮件；无 JS 时表单原生 POST，由 FormSubmit 显示默认确认页。
+- **数据说明**：表单收集称呼（可选）、邮箱（可选）、类型、内容与提交时间，处理方式见 `privacy.html` 第 12 节，提交前需勾选同意。
+
 ## 内容依据（务必与实际版本保持一致）
 
 隐私政策与权限说明依据当前源码逐项核对，主要事实：
@@ -77,7 +94,7 @@ GITHUB_OWNER=<你的用户名> GITHUB_REPO=ble_serial_debugger_site \
 
 修改后重新提交即可生效：
 
-1. **联系邮箱**：站点内所有 `zhaoxwxl@sina.cn`（中文 / 英文共 8 处），来自本地 git 配置，请确认是否为对外支持邮箱。
+1. **联系邮箱**：站点内 HTML 共 18 处、`assets/app.js` 2 处 `zhaoxwxl@sina.cn`，来自本地 git 配置，请确认是否为对外支持邮箱（改留言表单时注意 `action`、`data-ajax` 与 JS 三处）。
 2. **开发者 / 发布者名称**：站点未写具体主体，请与应用商店开发者账号保持一致；如需可在 `about.html` / `en/about.html` 的「应用信息」中补充。
 3. **生效日期与版本**：两版隐私政策顶部均为 `2026-12-03`，应用版本 `1.0.0`；版本升级后同步更新。
 4. **应用标识（原工程）**：`android/app/build.gradle.kts` 中 `applicationId` 仍为 `com.example.ble_serial_debugger`，**上架前必须替换为自己的包名**，否则应用商店可能拒绝或出现重名冲突。应用显示名已统一为 `LF Bleer`：Android `android:label`、iOS `CFBundleDisplayName`、`MaterialApp.title` 均已修改。

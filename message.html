@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>留言反馈 — LF Bleer</title>
+<meta name="description" content="向 LF Bleer 开发者反馈使用问题、功能建议或设备兼容性情况。留言直接发送到开发者邮箱。">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7.5 17.5 16.5 12 21V3l5.5 4.5L6.5 16.5"/></svg></span>
+      <span>LF Bleer<span class="brand-sub">BLE UART Debugger</span></span>
+    </a>
+    <button class="menu-btn" type="button">&#9776;</button>
+    <nav class="nav">
+      <a data-page="index.html" href="index.html">首页</a>
+      <a data-page="about.html" href="about.html">关于</a>
+      <a data-page="guide.html" href="guide.html">使用说明</a>
+      <a data-page="privacy.html" href="privacy.html">隐私政策</a>
+      <a data-page="message.html" href="message.html">留言</a>
+    </nav>
+    <span class="lang-switch"><a class="active" href="message.html">中文</a><a href="en/message.html">EN</a></span>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>留言反馈</h1>
+    <p class="meta">通常会在 1–2 个工作日内回复 · <a href="en/message.html">English version</a></p>
+    <p class="lead">遇到使用问题、发现设备兼容性异常，或希望增加某个功能？请在这里留言。留言会直接发送到开发者邮箱，不会公开展示。</p>
+  </div>
+</div>
+
+<div class="wrap form-layout">
+  <div>
+    <form class="msg-form" id="message-form"
+          action="https://formsubmit.co/zhaoxwxl@sina.cn" method="POST"
+          data-ajax="https://formsubmit.co/ajax/zhaoxwxl@sina.cn">
+      <input type="hidden" name="_subject" value="[LF Bleer] Website message">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="field">
+        <label for="name">称呼 <span class="opt">（可选）</span></label>
+        <input id="name" name="称呼" type="text" maxlength="60" placeholder="怎么称呼你" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="email">邮箱 <span class="opt">（可选，留下后我们会回复你）</span></label>
+        <input id="email" name="email" type="email" maxlength="120" placeholder="you@example.com" autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="topic">留言类型</label>
+        <select id="topic" name="类型">
+          <option>使用问题</option>
+          <option>功能建议</option>
+          <option>兼容性反馈</option>
+          <option>隐私相关</option>
+          <option>其他</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message-content">留言内容 <span class="req">*</span></label>
+        <textarea id="message-content" name="留言内容" rows="7" maxlength="2000" required
+          placeholder="设备型号与系统版本、遇到了什么、如何复现。例如：ESP32 透传模块，Android 14，连接后收不到数据…"></textarea>
+        <p class="hint"><span id="counter">0</span>/2000</p>
+      </div>
+
+      <div class="check">
+        <input type="checkbox" id="consent" required>
+        <span><label for="consent">我已阅读并同意</label><a href="privacy.html#webform">隐私政策中关于网站留言的说明</a>，同意按该说明处理这条留言。</span>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" data-sending="发送中…">发送留言</button>
+        <a class="btn btn-ghost" href="mailto:zhaoxwxl@sina.cn">改用邮件发送</a>
+      </div>
+
+      <p class="form-status" id="form-status" role="status" aria-live="polite"
+         data-fail="发送失败，请稍后重试，或直接发邮件至 "></p>
+    </form>
+
+    <div class="success-card" id="message-sent" hidden>
+      <span class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>
+      <h2>留言已发送</h2>
+      <p>感谢你的反馈。如果留下了邮箱，我们会尽快回复；没有留邮箱的话，我们就无法主动联系你了。</p>
+      <button type="button" class="btn btn-ghost" id="message-again">再写一条</button>
+    </div>
+  </div>
+
+  <aside class="msg-aside">
+    <div class="aside-card">
+      <h3>我们会怎么处理</h3>
+      <p>留言通过第三方表单服务 FormSubmit 转发到开发者邮箱，仅用于回复问题和改进产品。</p>
+      <p>不公开、不出售、不用于营销；问题处理完毕后删除，最长保留不超过 24 个月。</p>
+      <p>请勿在留言中填写密码、密钥等敏感信息。</p>
+    </div>
+    <div class="aside-card">
+      <h3>其他联系方式</h3>
+      <p>邮箱：<a href="mailto:zhaoxwxl@sina.cn">zhaoxwxl@sina.cn</a></p>
+      <p><a href="about.html">关于应用</a> · <a href="privacy.html">隐私政策</a></p>
+    </div>
+    <div class="aside-card">
+      <h3>留言前先看看</h3>
+      <p>很多连接、收发和乱码问题在使用说明的「常见问题」里已有答案。</p>
+      <p><a href="guide.html#faq">查看常见问题 →</a></p>
+    </div>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>&copy; <span data-year>2026</span> LF Bleer</span>
+    <span class="spacer"></span>
+    <span class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="about.html">关于</a>
+      <a href="guide.html">使用说明</a>
+      <a href="privacy.html">隐私政策</a>
+      <a href="message.html">留言</a>
+      <a href="en/message.html">English</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

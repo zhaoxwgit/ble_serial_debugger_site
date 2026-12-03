@@ -22,6 +22,7 @@
       <a data-page="about.html" href="about.html">关于</a>
       <a data-page="guide.html" href="guide.html">使用说明</a>
       <a data-page="privacy.html" href="privacy.html">隐私政策</a>
+      <a data-page="message.html" href="message.html">留言</a>
     </nav>
     <span class="lang-switch"><a class="active" href="privacy.html">中文</a><a href="en/privacy.html">EN</a></span>
   </div>
@@ -49,7 +50,8 @@
     <a href="#children">九、儿童隐私</a>
     <a href="#rights">十、您的权利</a>
     <a href="#changes">十一、政策变更</a>
-    <a href="#contact">十二、联系我们</a>
+    <a href="#webform">十二、网站留言表单</a>
+    <a href="#contact">十三、联系我们</a>
   </aside>
 
   <article class="article">
@@ -73,6 +75,7 @@
       <li>您输入或收发的任何 BLE 数据内容。</li>
     </ul>
     <p>本应用同时不含：广告 SDK、数据分析 SDK、崩溃上报 SDK、推送服务、社交登录、应用内购买、云端同步，以及任何跳转到外部服务器的功能。应用代码中不包含网络请求，正式发布（release）版本的 Android 清单亦未声明 <code>android.permission.INTERNET</code>。仅开发阶段的 debug / profile 构建变体保留了 Flutter 模板自带的该权限，用于本机热重载与调试，不会包含在上架版本中。</p>
+    <p style="font-size:13.5px;color:var(--muted)">注：本网站的「<a href="message.html">留言反馈</a>」表单会收集您主动填写的内容，其处理方式见<a href="#webform">第十二节</a>；该表单与 App 本身相互独立，不影响上述结论。</p>
 
     <h2 id="local">三、保存在本机的数据</h2>
     <p>为了让您的设置在下次启动时仍然可用，本应用通过操作系统提供的本地偏好存储（Android 的 SharedPreferences / iOS 的 UserDefaults，由 <code>shared_preferences</code> 组件封装）保存以下<strong>仅存于设备、不上传</strong>的数据：</p>
@@ -145,7 +148,20 @@
     <h2 id="changes">十一、政策变更</h2>
     <p>若未来版本新增任何会改变数据处理方式的功能，我们会在本页面公布更新后的政策，并修改顶部的「生效日期」与「最后更新」日期，同时相应更新应用商店中的隐私标签。若新增联网或数据收集能力，将在应用内明确提示并再次征求您的同意。</p>
 
-    <h2 id="contact">十二、联系我们</h2>
+    <h2 id="webform">十二、网站留言表单</h2>
+    <p>本节仅适用于本网站的「<a href="message.html">留言反馈</a>」表单，<strong>不适用于 LF Bleer 应用本身</strong>。应用仍然不收集任何数据，详见第二节。</p>
+    <p>当您提交留言时，我们会收集您主动填写的内容：</p>
+    <ul>
+      <li><strong>称呼</strong>（可选）：用于回复时称呼您；</li>
+      <li><strong>邮箱</strong>（可选）：仅用于回复您的留言，不会用于营销，也不会加入任何邮件列表；</li>
+      <li><strong>留言类型与内容</strong>：用于理解并处理您反馈的问题；</li>
+      <li><strong>提交时间</strong>：由表单服务自动记录。</li>
+    </ul>
+    <p>表单提交由第三方服务 <strong>FormSubmit</strong>（formsubmit.co）接收并转发至开发者邮箱，因此上述内容会经过该服务提供商的服务器。我们仅将这些信息用于回复您和改进产品，<strong>不公开、不出售、不共享给其他第三方</strong>，也不用于广告投放。</p>
+    <p>留言在处理完毕后删除，最长保留不超过 <strong>24 个月</strong>。您可以随时通过下方邮箱要求提前删除您的留言及相关邮件。</p>
+    <p>请勿在留言中填写密码、密钥、身份证号等敏感信息。若您未满 14 周岁，请在监护人同意后提交留言。</p>
+
+    <h2 id="contact">十三、联系我们</h2>
     <p>如对本隐私政策或本应用的数据处理方式有疑问、意见或投诉，请联系：</p>
     <div class="kv-list">
       <div class="kv"><b>联系邮箱</b><span><a href="mailto:zhaoxwxl@sina.cn">zhaoxwxl@sina.cn</a></span></div>
@@ -166,6 +182,7 @@
       <a href="about.html">关于</a>
       <a href="guide.html">使用说明</a>
       <a href="en/privacy.html">English</a>
+      <a href="message.html">留言</a>
     </span>
   </div>
 </footer>
